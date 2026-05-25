@@ -1,0 +1,30 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {1.1}{\ignorespaces Functional Requirements}}{4}{table.caption.6}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Non-Functional Requirements}}{5}{table.caption.7}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Wisconsin Diagnostic Breast Cancer (WDBC) Dataset Summary}}{11}{table.caption.8}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Use Cases by Actor}}{12}{table.caption.10}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {4.1}{\ignorespaces System Modules}}{14}{table.caption.12}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces \texttt {users} Table}}{15}{table.caption.13}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces \texttt {predictions} Table}}{15}{table.caption.14}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Development Environment}}{18}{table.caption.18}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces API Endpoints}}{20}{table.caption.19}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Test Environment}}{29}{table.caption.30}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces API Integration Test Results}}{30}{table.caption.31}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces API Performance Results}}{30}{table.caption.32}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Stratified Three-Way Data Split}}{31}{table.caption.33}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces 10-Fold Stratified Cross-Validation Results (Training Set)}}{31}{table.caption.34}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Model Performance on the Validation Set}}{32}{table.caption.35}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Hyperparameter Tuning Results}}{33}{table.caption.37}%
+\contentsline {table}{\numberline {6.8}{\ignorespaces Top 10 Features by Random Forest Importance}}{33}{table.caption.38}%
+\contentsline {table}{\numberline {6.9}{\ignorespaces Best Model (Logistic Regression) --- Final Test Set Results}}{34}{table.caption.40}%
+\contentsline {table}{\numberline {6.10}{\ignorespaces Classification Report --- Test Set (86 samples)}}{34}{table.caption.41}%
+\contentsline {table}{\numberline {6.11}{\ignorespaces Security Test Results}}{35}{table.caption.42}%
+\contentsline {table}{\numberline {6.12}{\ignorespaces End-to-End Test Scenarios}}{35}{table.caption.43}%
+\contentsline {table}{\numberline {6.13}{\ignorespaces Acceptance Test Results}}{36}{table.caption.44}%
+\addvspace {10\p@ }

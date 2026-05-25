@@ -1,0 +1,30 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces End-to-end clinical prediction workflow}}{14}{figure.caption.9}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Three-tier system architecture}}{16}{figure.caption.11}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Login page --- Sign In tab with demo accounts panel}}{19}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Registration form --- public patient self-registration}}{20}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Login form filled with credentials ready for authentication}}{20}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Admin Overview dashboard --- sidebar navigation, stats cards, and best model panel}}{21}{figure.caption.19}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Admin --- Model Comparison page showing all 5 models with full metrics}}{26}{figure.caption.22}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Admin --- Feature Importance page with Random Forest importance ranking}}{26}{figure.caption.23}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Admin --- Dataset Info page showing WDBC statistics and methodology}}{27}{figure.caption.24}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Admin --- All Predictions table with doctor and patient assignment}}{27}{figure.caption.25}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Admin --- User Management page with register form}}{28}{figure.caption.26}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Admin --- Prediction Tool accessible from the admin sidebar}}{28}{figure.caption.27}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Doctor --- Prediction Tool with empty form and patient assignment panel}}{29}{figure.caption.28}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Doctor --- Form filled with benign average values via the refill function}}{29}{figure.caption.29}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Doctor --- Benign prediction result with confidence score and Z-scores}}{30}{figure.caption.30}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Doctor --- Prediction history showing all past predictions}}{30}{figure.caption.31}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces Doctor --- Malignant prediction result with high Z-score features highlighted}}{31}{figure.caption.32}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Patient --- Expanded reading card with probability bars and Z-score table}}{31}{figure.caption.33}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces Doctor --- Additional malignant prediction demonstrating consistent result display}}{32}{figure.caption.34}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Model comparison as displayed in the Admin dashboard}}{37}{figure.caption.41}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Feature importance visualisation in the Admin dashboard}}{39}{figure.caption.44}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

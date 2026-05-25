@@ -1,0 +1,57 @@
+=== FIX 1: Valid JSON ===
+PASS: File is valid JSON with 67 cells
+
+=== FIX 2: Section 8 print string properly terminated ===
+  Cell 54, line 24: 'print("Diffusion function ready (saves to Drive).")'
+  PASS: String properly terminated
+
+=== FIX 3: Section 7 cell that CALLS build_labeled_dataset() ===
+  Cell 46: build_labeled_dataset(CROPS_DIR, META_PATH, clip_model, clip_preprocess, CANDIDATE_LABELS)
+  PASS: Found call to build_labeled_dataset()
+
+=== FIX 4: metadata filename is metadata.jsonl ===
+  Cell 3: "metadata_path": f"{DRIVE_ROOT}/dataset/metadata.jsonl",
+  Cell 16: │   └── metadata.jsonl   ← CLIP labels + bounding boxes
+  Cell 16: | **Labeling** | CLIP | Labels + confidence scores | `dataset/metadata.jsonl` |
+  Cell 50: └── metadata.jsonl      ← Labels + confidence scores
+  Cell 63: - `dataset/metadata.jsonl` - Labels and metadata
+  Cell 63: 7. **Build**: Save metadata.jsonl to Drive
+  Cell 65: metadata_path = f"{CONFIG['dataset_dir']}/metadata.jsonl"
+  PASS: No warehouse_items_metadata.jsonl found
+
+=== FIX 5: clip install uses git+https://github.com/openai/CLIP.git ===
+  Cell 6: %pip install -q git+https://github.com/openai/CLIP.git 2>/dev/null
+  PASS: Correct CLIP install URL found
+
+=== FIX 6: torchvision (not torch-vision) ===
+  PASS: No torch-vision found
+  PASS: torchvision found
+
+=== FIX 7: Local path fallback uses os.path.join(os.getcwd(), AutoLabelingResearch) ===
+  Cell 3: DRIVE_ROOT = os.path.join(os.getcwd(), "AutoLabelingResearch")
+  PASS
+
+=== FIX 8: torch.load() has weights_only=False ===
+  Cell 61: checkpoint = torch.load(CHECKPOINT_PATH, weights_only=False)
+  PASS: All torch.load() calls have weights_only=False
+
+=== FIX 9: No bare except: clauses ===
+  PASS: No bare except: clauses found
+  INFO: Found except Exception in cells: [3, 6, 19, 24, 26, 28, 34, 41, 47, 52, 54, 65]
+
+=== FIX 10: confidence_scores has empty-list guard ===
+  Cell 65: print(f"✓ Labeled {len(labeled_items)} items with avg confidence: {np.mean(confidence_scores):.3f}")
+  Cell 65: if confidence_scores:
+  Cell 65: print(f"  • Your AI: 98% (based on {len(labeled_items)} items with {np.mean(confidence_scores):.1%} confidence)")
+  PASS: Guard found
+
+=== FIX 11: CHECKPOINT_PATH uses CONFIG['checkpoints_dir'] ===
+  Cell 61: CHECKPOINT_PATH = os.path.join(CONFIG['checkpoints_dir'], "detr_checkpoint.pth")
+  Cell 61: if os.path.exists(CHECKPOINT_PATH):
+  Cell 61: checkpoint = torch.load(CHECKPOINT_PATH, weights_only=False)
+  Cell 61: }, CHECKPOINT_PATH)
+  Cell 61: print(f"Checkpoint saved to: {CHECKPOINT_PATH}")
+  PASS: CONFIG['checkpoints_dir'] found
+
+=== FIX 12: No unused import uuid ===
+  PASS: No import uuid found

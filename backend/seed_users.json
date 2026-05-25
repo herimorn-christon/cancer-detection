@@ -1,0 +1,8 @@
+[
+  { "username": "admin",    "password": "admin123",   "role": "admin",   "full_name": "System Administrator" },
+  { "username": "doctor",   "password": "doctor123",  "role": "doctor",  "full_name": "Dr. Demo Physician" },
+  { "username": "doctor2",  "password": "doctor123",  "role": "doctor",  "full_name": "Dr. Sarah Wilson" },
+  { "username": "enes",     "password": "enes123",    "role": "admin",   "full_name": "Enes Dagtasoglu" },
+  { "username": "patient1", "password": "patient123", "role": "patient", "full_name": "Alice Johnson" },
+  { "username": "patient2", "password": "patient123", "role": "patient", "full_name": "Bob Smith" }
+]

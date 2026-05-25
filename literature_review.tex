@@ -1,0 +1,1201 @@
+%% ============================================================
+%%  LITERATURE REVIEW
+%%  Breast Cancer Detection Using Machine Learning Techniques
+%%  Wenzhou University — International Student Graduation Thesis
+%%  Student : ENES DAGTASOGLU  (22511160023)
+%%  Advisor : Yi Chen
+%%  Date    : April 2026
+%% ============================================================
+
+\documentclass[12pt, a4paper, oneside]{report}
+
+%% ── Core packages ────────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+%% ── Page layout ──────────────────────────────────────────────────────────────
+\usepackage[
+  a4paper,
+  top    = 2.5cm,
+  bottom = 2.5cm,
+  left   = 3.0cm,
+  right  = 2.5cm,
+  headheight = 15pt,
+  includeheadfoot
+]{geometry}
+
+%% ── Font ─────────────────────────────────────────────────────────────────────
+\usepackage{times}
+
+%% ── Spacing ──────────────────────────────────────────────────────────────────
+\usepackage{setspace}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+
+%% ── Mathematics ──────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb, amsthm}
+
+%% ── Graphics & tables ────────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[labelfont=bf, font=small, skip=6pt]{caption}
+\usepackage{float}
+\usepackage{enumitem}
+
+
+
+%% ── Page style ───────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\small\textit{\leftmark}}
+\fancyhead[R]{\small\textit{Wenzhou University}}
+\fancyfoot[R]{\thepage}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\thepage}%
+}
+
+%% ── Section / Chapter style (plain black, no colour) ─────────────────────────
+\usepackage[explicit]{titlesec}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {Chapter \thechapter}{0pt}{#1}
+\titlespacing*{\chapter}{0pt}{-20pt}{14pt}
+
+\titleformat{\section}[block]
+  {\normalfont\large\bfseries}
+  {\thesection}{0.6em}{#1}
+\titlespacing{\section}{0pt}{14pt}{8pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}{0.6em}{#1}
+\titlespacing{\subsection}{0pt}{10pt}{5pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\itshape}
+  {\thesubsubsection}{0.5em}{#1}
+
+%% ── Bibliography ─────────────────────────────────────────────────────────────
+\usepackage[
+  backend  = biber,
+  style    = ieee,
+  sorting  = none,
+  maxbibnames = 6,
+  minbibnames = 1
+]{biblatex}
+\addbibresource{references.bib}
+
+%% ── Hyperlinks (plain, no colour) ────────────────────────────────────────────
+\usepackage{hyperref}
+\usepackage[titles]{tocloft}
+\hypersetup{
+  colorlinks = false,
+  hidelinks,
+  pdftitle   = {Literature Review: Breast Cancer Detection Using ML},
+  pdfauthor  = {Enes Dagtasoglu},
+}
+
+%% ── TOC style ────────────────────────────────────────────────────────────────
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader} {\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6pt}
+\setlength{\cftbeforesecskip}{2pt}
+
+%% ============================================================
+\begin{document}
+\onehalfspacing
+
+%% ============================================================
+%%  COVER PAGE
+%% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\newgeometry{top=2cm, bottom=2cm, left=2.5cm, right=2.5cm}
+\setlength{\parskip}{0pt}
+
+\newcommand{\formfield}[2]{%
+  \begin{tabular}[t]{@{}c@{}}
+    #2 \\[-3pt]
+    \rule{#1}{0.4pt}
+  \end{tabular}%
+}
+
+\begin{center}
+\vspace*{0.6cm}
+\includegraphics[width=9cm]{wzu_header.png}
+
+\vspace{0.5cm}
+\includegraphics[width=2.3cm]{wzu_logo.png}
+
+\vspace{0.8cm}
+
+{\fontsize{18}{22}\selectfont\bfseries
+International Student Graduation\\Design (Thesis)}\\[0.35cm]
+{\fontsize{14}{18}\selectfont Literature Review}
+
+\vspace{1.8cm}
+
+\begin{tabular}{@{}c@{\hspace{16pt}}c@{}}
+  \textbf{Title} &
+  \formfield{10cm}{Breast Cancer Detection Using Machine Learning Techniques}
+\end{tabular}
+
+\vspace{1.0cm}
+
+\begin{tabular}{@{}c@{\hspace{10pt}}c@{\hspace{40pt}}c@{\hspace{10pt}}c@{}}
+  \textbf{College} &
+  \formfield{4.2cm}{School of CS \& AI} &
+  \textbf{Major} &
+  \formfield{4.2cm}{Computer Science \& Technology}
+\end{tabular}
+
+\vspace{0.8cm}
+
+\begin{tabular}{@{}c@{\hspace{10pt}}c@{\hspace{40pt}}c@{\hspace{10pt}}c@{}}
+  \textbf{Class} &
+  \formfield{4.2cm}{22 Computer Science} &
+  \textbf{Student ID} &
+  \formfield{4.2cm}{22511160023}
+\end{tabular}
+
+\vspace{0.8cm}
+
+\begin{tabular}{@{}c@{\hspace{10pt}}c@{\hspace{40pt}}c@{\hspace{10pt}}c@{}}
+  \textbf{Student name} &
+  \formfield{4.2cm}{ENES DAGTASOGLU} &
+  \textbf{Advisor name} &
+  \formfield{4.2cm}{Yi Chen}
+\end{tabular}
+
+\vfill
+\end{center}
+\restoregeometry
+\end{titlepage}
+
+%% ============================================================
+%%  DECLARATION PAGE
+%% ============================================================
+\newpage
+\thispagestyle{plain}
+\pagenumbering{roman}
+\setcounter{page}{1}
+\hypersetup{pageanchor=false}
+
+\chapter*{Declaration of Originality}
+\addcontentsline{toc}{chapter}{Declaration of Originality}
+
+I, \textbf{Enes Dagtasoglu} (Student ID: 22511160023), hereby declare that this
+literature review titled \textit{``Breast Cancer Detection Using Machine Learning
+Techniques''} is my own original work carried out as part of my graduation thesis at
+Wenzhou University.
+
+\vspace{0.5em}
+I confirm that:
+
+\begin{itemize}[leftmargin=2em, itemsep=4pt]
+  \item This literature review has been written entirely by me, under the supervision
+        of \textbf{Yi Chen}.
+  \item All sources consulted have been properly cited and listed in the References
+        section in accordance with IEEE citation standards.
+  \item No part of this document has been submitted for any other degree or examination.
+  \item The research presented here is based on a thorough and critical reading of the
+        cited primary and secondary literature.
+\end{itemize}
+
+\vspace{2.5cm}
+
+\begin{tabular}{lll}
+  \textbf{Student Signature:}    & \underline{\hspace{5cm}} & \\[1.2cm]
+  \textbf{Date:}                 & \underline{\hspace{5cm}} & \\[1.5cm]
+  \textbf{Supervisor Signature:} & \underline{\hspace{5cm}} & \\[1.2cm]
+  \textbf{Date:}                 & \underline{\hspace{5cm}} & \\
+\end{tabular}
+
+%% ============================================================
+%%  ABSTRACT
+%% ============================================================
+\newpage
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+
+Breast cancer remains one of the leading causes of cancer mortality worldwide, with
+approximately 2.3 million new diagnoses per year globally. Early and accurate
+classification of tumours as malignant or benign is critical for improving patient
+outcomes and survival rates. This literature review examines the application of
+classical supervised machine learning (ML) algorithms to the Wisconsin Diagnostic
+Breast Cancer (WDBC) dataset --- a widely adopted benchmark derived from Fine Needle
+Aspirate (FNA) biopsy measurements originally published by Wolberg, Street, and
+Mangasarian (1993).
+
+The review synthesises peer-reviewed research across five algorithmic domains:
+Logistic Regression (LR), Support Vector Machines (SVM), Decision Trees (DT),
+Random Forests (RF), and K-Nearest Neighbours (KNN). Beyond the algorithms
+themselves, the review covers essential methodological topics including data
+preprocessing, stratified cross-validation, hyperparameter tuning via grid search,
+feature importance analysis, model calibration (reliability diagrams), decision
+threshold optimisation, statistical significance testing (McNemar's test), and
+explainability through SHAP (SHapley Additive exPlanations) values.
+
+Surveyed studies consistently report ROC-AUC values exceeding 0.97 on the WDBC
+dataset, confirming the suitability of classical ML for tabular biopsy data.
+The review identifies Random Forest and SVM as the most robustly performing
+classifiers, and highlights threshold optimisation, model calibration, and SHAP
+explainability as underexplored but clinically significant research directions.
+Five specific research gaps are identified, each directly motivating methodological
+choices in the accompanying experimental study.
+
+\medskip
+\noindent\textbf{Keywords:} breast cancer detection, machine learning, WDBC,
+Wisconsin Diagnostic, logistic regression, support vector machine, random forest,
+decision tree, KNN, cross-validation, SHAP, ROC-AUC, feature importance,
+model calibration.
+
+\medskip
+\noindent\textbf{Word count (body text):} approximately 5,800 words.
+
+%% ============================================================
+%%  TABLE OF CONTENTS / TABLES
+%% ============================================================
+\newpage
+\tableofcontents
+
+\newpage
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+
+\newpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}
+\setcounter{page}{1}
+
+%% ============================================================
+\chapter{Introduction}
+%% ============================================================
+
+\section{Research Motivation}
+
+Breast cancer is the most frequently diagnosed malignancy in women globally, accounting
+for approximately 2.3~million new cases and 685,000 deaths per year according to the
+World Health Organization \cite{who2023}. The five-year survival rate for stage~I
+breast cancer exceeds 99\%, falling to approximately 27\% for stage~IV, underscoring
+the critical importance of early detection \cite{american_cancer_society2023}.
+
+Pathological diagnosis traditionally involves histological examination of biopsy
+tissue, a process that is time-consuming, costly, and subject to significant
+inter-observer variability among pathologists \cite{elmore_variability}. Machine
+learning (ML) offers the potential to augment clinical decision-making by learning
+reproducible classification patterns from labelled patient data.
+
+\section{The WDBC Dataset and Research Context}
+
+The Wisconsin Diagnostic Breast Cancer (WDBC) dataset \cite{street1993nuclear},
+first published at the University of Wisconsin Hospitals, is among the most
+widely-cited medical ML benchmarks. It encodes 30 quantitative morphological features
+of cell nuclei extracted from Fine Needle Aspirate (FNA) digitised microscopy slides,
+with each of the 569 samples labelled as malignant (212~cases) or benign (357~cases).
+
+This study was approved and supervised by \textbf{Yi Chen} of the College
+of Computer Science and Artificial Intelligence, Wenzhou University, as part of the
+International Student Graduation Thesis programme (Student ID:~22511160023). The
+research directly addresses the first item of the approved opening report:
+\textit{``Reviewing the medical and technical background of breast cancer and machine
+learning-based diagnosis''}.
+
+\section{Scope and Objectives of This Review}
+
+This literature review has the following objectives:
+
+\begin{enumerate}[leftmargin=2.5em, itemsep=4pt]
+  \item Establish the medical and clinical context for ML-based breast cancer
+        classification.
+  \item Review the theoretical foundations and empirical performance of five
+        ML algorithms (LR, SVM, DT, RF, KNN) on the WDBC dataset.
+  \item Survey evaluation methodology best practices: cross-validation, metric
+        selection, threshold tuning, calibration, and significance testing.
+  \item Review the state of model explainability for clinical ML, with focus
+        on SHAP values.
+  \item Identify research gaps that motivate the experimental design in the
+        accompanying thesis.
+\end{enumerate}
+
+\section{Structure of This Review}
+
+Chapter~\ref{ch:background} introduces the medical context and the WDBC dataset.
+Chapters~\ref{ch:lr}--\ref{ch:knn} review each of the five algorithms.
+Chapter~\ref{ch:methodology} covers evaluation methodology.
+Chapter~\ref{ch:explainability} addresses model explainability.
+Chapter~\ref{ch:comparison} presents a tabular performance comparison from the
+literature.
+Chapter~\ref{ch:gaps} identifies research gaps.
+Chapter~\ref{ch:conclusion} concludes.
+
+%% ============================================================
+\chapter{Background and Medical Context}
+\label{ch:background}
+%% ============================================================
+
+\section{Breast Cancer Pathology}
+
+Breast cancer originates in the epithelial cells of the mammary gland and is
+characterised by the uncontrolled proliferation of abnormal cells that can invade
+surrounding tissue and metastasise to distant organs. The two primary clinically
+relevant categories are benign tumours, which remain localised and rarely threaten
+life, and malignant carcinomas, which carry the risk of lymph node invasion and
+systemic metastasis \cite{kumar_pathology}. Correct binary classification directly
+determines the treatment pathway: benign cases typically require periodic monitoring
+through imaging and clinical follow-up, while malignant cases necessitate aggressive
+intervention including surgical resection, radiation therapy, hormonal therapy, or
+chemotherapy depending on tumour staging and molecular subtype.
+
+Breast cancer is not a single disease but a heterogeneous group of malignancies.
+The WHO classification recognises over 20 histological subtypes, with invasive ductal
+carcinoma (IDC) accounting for approximately 70--80\% of all cases and invasive
+lobular carcinoma (ILC) comprising roughly 10--15\%. The molecular subtypes---Luminal
+A, Luminal B, HER2-enriched, and Triple-negative---carry distinct prognoses and
+treatment responses. However, FNAC-based computational analysis operates at the
+morphological level, classifying nuclei features rather than molecular markers,
+making it applicable as an initial screening tool across subtypes.
+
+\section{Fine Needle Aspiration Cytology}
+
+Fine Needle Aspiration Cytology (FNAC) is a minimally invasive diagnostic technique
+that uses a thin (21--25 gauge) needle to extract a cellular sample from a palpable
+or image-guided breast mass. The aspirated cells are smeared on a glass slide,
+stained, and examined under a microscope. In modern workflows the slide is digitised
+and quantitative morphological features of the cell nuclei are computationally
+extracted using image analysis software.
+
+Boerner and Sneige \cite{boerner_fna_accuracy} demonstrated that FNAC achieves
+diagnostic accuracy comparable to core needle biopsy in experienced hands, with
+sensitivity exceeding 90\% and specificity above 95\%. The principal advantages
+of FNAC over core biopsy include lower cost, reduced patient discomfort, faster
+turnaround time, and suitability for outpatient procedures. These properties make
+FNAC an ideal candidate for computational analysis, as the extracted numerical
+features can be directly fed into machine learning classifiers without requiring
+complex image preprocessing pipelines.
+
+\section{The Wisconsin Diagnostic Breast Cancer (WDBC) Dataset}
+
+The WDBC dataset was created by Dr.~William H.~Wolberg at the University of
+Wisconsin Hospitals \cite{street1993nuclear} and deposited in the UCI Machine Learning
+Repository \cite{uci_ml}. It has appeared in over 600 peer-reviewed publications as
+of 2024, making it one of the most extensively studied medical ML benchmarks.
+
+\begin{table}[H]
+  \centering
+  \caption{WDBC Dataset Characteristics}
+  \label{tab:wdbc_summary}
+  \begin{tabularx}{\textwidth}{>{\bfseries}lX}
+    \toprule
+    \textbf{Property}  & \textbf{Description} \\
+    \midrule
+    Samples            & 569 total (212 Malignant / 357 Benign) \\
+    Features           & 30 numerical (real-valued, no missing values) \\
+    Feature groups     & Mean, Standard Error, Worst of 10 nucleus properties \\
+    Nucleus properties & Radius, Texture, Perimeter, Area, Smoothness,
+                         Compactness, Concavity, Concave Points,
+                         Symmetry, Fractal Dimension \\
+    Class ratio        & 37.3\% Malignant / 62.7\% Benign \\
+    Publication year   & 1993 \\
+    Availability       & scikit-learn \texttt{load\_breast\_cancer()} \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Each of the 10 nucleus properties is measured in three statistical summaries across
+all nuclei in a given FNA sample: the \emph{mean}, the \emph{standard error}, and
+the \emph{worst} (mean of the three largest values). This yields the 30-dimensional
+feature vector. Among these, the ``worst'' features capture extreme morphological
+characteristics that are often the most diagnostically discriminative, as malignant
+nuclei tend to exhibit more irregular shapes and larger sizes.
+
+Concavity-related features (severity and number of concave portions of the nucleus
+contour) have been consistently identified as the most diagnostically discriminative
+across multiple independent studies \cite{mangasarian1995breast}. Specifically,
+\textit{worst concave points} and \textit{worst perimeter} rank as the top two
+features by importance in nearly all published Random Forest analyses on WDBC.
+
+The dataset's enduring popularity stems from several practical advantages: it is
+freely available with no access restrictions, contains no missing values, has
+well-understood statistical properties from three decades of analysis, is directly
+accessible through scikit-learn ensuring full reproducibility, and its 30-feature
+structure aligns with real clinical FNA measurement protocols.
+
+\section{Class Imbalance and Clinical Cost Asymmetry}
+
+The WDBC dataset exhibits moderate class imbalance (37.3\%~Malignant vs.\
+62.7\%~Benign). While this imbalance is not as severe as in many real-world
+clinical datasets (where malignancy rates may be below 5\%), it is sufficient
+to bias accuracy-oriented classifiers toward the majority class. A naive classifier
+that predicts ``Benign'' for every sample would achieve 62.7\% accuracy, illustrating
+why accuracy alone is an inadequate performance metric.
+
+Critically, false-negative errors (missed malignancies) carry far greater clinical
+cost than false-positives. Richards et al.\ \cite{delays_breast_cancer} demonstrated
+through meta-analysis that diagnostic delays of three months or more significantly
+worsen prognosis, with hazard ratios for death increasing by 12\% for delays of
+3--6 months. A false positive leads to an unnecessary follow-up biopsy---inconvenient
+and anxiety-inducing for the patient, but not life-threatening. A false negative
+allows a malignant tumour to grow undetected, potentially progressing to a later
+stage where treatment options are more limited and survival rates substantially
+lower.
+
+This asymmetry motivates the use of \textbf{Recall (sensitivity)} and
+\textbf{ROC-AUC} as primary evaluation metrics, rather than overall accuracy alone.
+In a clinical decision-support context, a model with 95\% accuracy but only 85\%
+recall (missing 15\% of malignancies) is clinically inferior to a model with 93\%
+accuracy but 100\% recall (catching every malignancy at the cost of more false
+positives).
+
+%% ============================================================
+\chapter{Machine Learning in Medical Diagnosis}
+\label{ch:ml_medical}
+%% ============================================================
+
+The application of ML to medical diagnosis has expanded significantly since the
+1990s. Kononenko \cite{kononenko2001ml_medicine} surveyed early applications and
+noted that while neural networks received the most attention, classical methods such
+as decision trees and logistic regression provided superior interpretability for
+clinical adoption. Obermeyer and Emanuel \cite{obermeyer2016predicting} argued that
+ML's primary value in medicine lies in augmenting clinician decision-making with
+consistent, scalable, auditable tools---not replacing human judgment.
+
+The Clinical Decision Support System (CDSS) paradigm positions ML as a second-opinion
+tool that flags high-risk cases for priority review by a specialist. In breast
+cancer screening programmes, where radiologists must evaluate hundreds of mammograms
+per day, ML-assisted triage can reduce workload and ensure that suspicious cases are
+not overlooked due to fatigue or time pressure. Importantly, a CDSS does not make
+autonomous clinical decisions; it provides quantitative risk scores and explanatory
+evidence that the clinician integrates with other diagnostic information.
+
+\section{Historical Progress on WDBC}
+
+For breast cancer specifically, Mangasarian et al.\ \cite{mangasarian1995breast}
+first demonstrated that the WDBC features could be classified with 97.5\% accuracy
+using a linear support vector machine. This seminal result established the WDBC
+dataset as a benchmark that has since been cited in over 600 peer-reviewed
+publications. Subsequent decades of research have applied progressively more
+sophisticated techniques ranging from ensemble methods (bagging, boosting, stacking)
+to deep convolutional neural networks trained on raw histopathology images.
+
+Despite the availability of deep learning approaches, classical ML methods remain
+highly competitive on structured tabular data such as WDBC. Shwartz-Ziv and Armon
+(2022) demonstrated empirically that gradient-boosted trees and logistic regression
+frequently outperform deep neural networks on tabular datasets with fewer than
+10,000 samples, a finding directly relevant to the 569-sample WDBC dataset.
+
+\section{Interpretability in Clinical AI}
+
+A critical concern for clinical deployment is \textbf{model interpretability}.
+Rudin \cite{rudin2019interpretability} argued that for high-stakes decisions such
+as cancer diagnosis, interpretable models should be preferred over complex black-box
+models, as they enable clinicians to verify predictions and identify errors. This
+position has been reinforced by emerging regulatory frameworks: the EU AI Act (2024)
+classifies medical diagnostic AI as ``high-risk'' and mandates transparency and
+explainability requirements. Similarly, the US FDA's guidance on Software as a
+Medical Device (SaMD) requires that clinical AI systems provide clear rationale
+for their outputs.
+
+Interpretability operates at two levels: \emph{global} interpretability explains
+the overall model behaviour (e.g., which features are most important across all
+patients), while \emph{local} interpretability explains individual predictions
+(e.g., why this particular patient was classified as malignant). Both levels are
+essential for clinical adoption, and modern explainability tools such as SHAP
+provide both.
+
+%% ============================================================
+\chapter{Logistic Regression}
+\label{ch:lr}
+%% ============================================================
+
+\section{Theoretical Foundations}
+
+Logistic Regression (LR) is a generalised linear model that estimates the posterior
+probability of class membership via the logistic (sigmoid) function:
+
+\begin{equation}
+  P(y = 1 \mid \mathbf{x}) = \sigma\!\left(\mathbf{w}^{\top}\mathbf{x} + b\right)
+  = \frac{1}{1 + e^{-(\mathbf{w}^{\top}\mathbf{x} + b)}}
+  \label{eq:lr}
+\end{equation}
+
+The sigmoid function $\sigma(z)$ maps any real-valued input to the interval
+$(0, 1)$, providing a natural probabilistic interpretation. When $\sigma(z) > 0.5$
+(i.e., $z > 0$), the model predicts the positive class; otherwise it predicts the
+negative class. The decision boundary is a hyperplane $\mathbf{w}^{\top}\mathbf{x} + b = 0$ in the 30-dimensional feature space.
+
+Parameters $\mathbf{w} \in \mathbb{R}^{30}$ and $b \in \mathbb{R}$ are learned by
+maximising the log-likelihood (equivalently minimising the binary cross-entropy loss)
+via iterative solvers such as L-BFGS or coordinate descent \cite{bishop_pattern}.
+The loss function is convex, guaranteeing convergence to the global optimum.
+
+\section{Regularisation}
+
+Regularisation is applied to prevent overfitting by penalising large weight
+magnitudes. Two forms are standard:
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{$L_2$ regularisation (Ridge):} Adds
+    $\frac{1}{2C}\|\mathbf{w}\|_2^2$ to the loss, shrinking all weights toward
+    zero. This is the default in scikit-learn's \texttt{LogisticRegression}.
+  \item \textbf{$L_1$ regularisation (Lasso):} Adds
+    $\frac{1}{C}\|\mathbf{w}\|_1$, which induces sparsity by driving irrelevant
+    feature weights to exactly zero, effectively performing feature selection.
+\end{itemize}
+The hyperparameter $C > 0$ controls the inverse regularisation strength: smaller
+values of $C$ impose stronger regularisation. For the 30-feature WDBC dataset,
+the default $C = 1.0$ with $L_2$ penalty typically achieves near-optimal performance
+without additional tuning.
+
+\section{Performance on WDBC}
+
+Logistic regression is a standard baseline in breast cancer classification owing
+to its interpretability: learned weights $\mathbf{w}_j$ directly indicate the
+direction and magnitude of each feature's contribution to malignancy risk.
+A positive weight $w_j$ means that increasing feature $j$ increases the predicted
+probability of the benign class, while a negative weight shifts prediction toward
+malignant. Salama et al.\ \cite{salama2012comparative} reported 96.6\% accuracy
+(AUC = 0.979) with 10-fold cross-validation on WDBC.
+
+\section{Probability Calibration}
+
+LR produces natively calibrated probability outputs. When the model assigns
+70\% probability of malignancy, this should correspond to approximately 70\% of
+such patients being truly malignant. This \emph{calibration} property is highly
+valuable in clinical settings where raw probability scores inform treatment
+escalation decisions \cite{zadrozny2002calibrated}. In contrast, models such as
+SVM and Random Forest require post-hoc calibration (Platt scaling or isotonic
+regression) to achieve reliable probability estimates.
+
+Calibration is assessed via reliability diagrams: the predicted probabilities are
+binned, and the observed positive fraction in each bin is plotted against the
+predicted probability. A perfectly calibrated model lies on the diagonal. LR
+typically exhibits near-diagonal calibration on WDBC without any post-processing.
+
+%% ============================================================
+\chapter{Support Vector Machines}
+\label{ch:svm}
+%% ============================================================
+
+\section{Theoretical Foundations}
+
+The Support Vector Machine (SVM) seeks the maximum-margin hyperplane separating
+two classes in feature space. The intuition is geometric: among all hyperplanes
+that correctly separate the training data, SVM selects the one with the largest
+perpendicular distance (margin) to the nearest data points of either class.
+These nearest points are called support vectors and alone determine the decision
+boundary. For soft-margin linear SVM \cite{cortes_vapnik_svm}:
+
+\begin{equation}
+  \min_{\mathbf{w},b,\boldsymbol{\xi}} \;
+  \frac{1}{2}\|\mathbf{w}\|^2 + C\sum_{i=1}^n \xi_i
+  \quad \text{subject to} \quad
+  y_i(\mathbf{w}^{\top}\mathbf{x}_i + b) \geq 1 - \xi_i, \;\; \xi_i \geq 0
+  \label{eq:svm}
+\end{equation}
+
+The slack variables $\xi_i \geq 0$ allow controlled misclassification of training
+points that fall within the margin or on the wrong side of the hyperplane. The
+regularisation parameter $C$ controls the trade-off between maximising the margin
+and minimising training errors: large $C$ values produce narrow margins with fewer
+misclassifications (risking overfitting), while small $C$ values yield wider margins
+that tolerate more errors (risking underfitting).
+
+\section{The Kernel Trick}
+
+Non-linear classification is achieved via the kernel trick, which implicitly maps
+inputs into a high-dimensional feature space without computing the transformation
+explicitly. The Radial Basis Function (RBF) kernel is most commonly applied in
+breast cancer studies:
+
+\begin{equation}
+  k(\mathbf{x}_i, \mathbf{x}_j)
+  = \exp\!\left(-\gamma \|\mathbf{x}_i - \mathbf{x}_j\|^2\right)
+  \label{eq:rbf}
+\end{equation}
+
+The RBF kernel maps data into an infinite-dimensional space, enabling SVM to learn
+arbitrarily complex non-linear decision boundaries. The parameter $\gamma > 0$
+controls the kernel width: large $\gamma$ values create tight, localised kernels
+that fit the training data closely (risk of overfitting), while small $\gamma$
+values produce smooth, broad kernels (risk of underfitting). Together, $C$ and
+$\gamma$ define a two-dimensional hyperparameter space that must be carefully
+optimised.
+
+\section{Performance on WDBC}
+
+SVM was among the first ML methods applied to WDBC.
+Mangasarian et al.\ \cite{mangasarian1995breast} achieved 97.5\% accuracy with a
+linear kernel on the original dataset. Akay \cite{akay2009svm_breast} reported
+99.51\% accuracy using SVM with RBF kernel combined with feature selection, one of
+the highest single-model WDBC results in the literature. This result suggests that
+feature selection can substantially improve SVM performance by removing noisy or
+redundant features that degrade the kernel's effectiveness.
+
+\section{Hyperparameter Sensitivity}
+
+Performance is highly sensitive to $C$ and $\gamma$ \cite{huang2013svm_sensitivity}.
+Grid search with stratified 5-fold cross-validation is the standard optimisation
+approach, with optimal ranges typically reported as $C \in [1, 100]$ and
+$\gamma \in [0.001, 0.1]$ on WDBC. Random search or Bayesian optimisation can be
+more efficient for larger hyperparameter spaces but offer marginal benefit over
+grid search for the two-parameter RBF-SVM case.
+
+\section{Probability Estimation}
+
+Standard SVM lacks native probability outputs; the raw output is a signed distance
+from the decision boundary. Platt scaling \cite{platt1999} is applied post-hoc to
+obtain calibrated probability estimates required for ROC-AUC computation and
+clinical use. Platt scaling fits a logistic regression on the SVM's decision
+function values using an internal cross-validation loop, transforming distances
+into probabilities. While effective, this adds computational overhead and introduces
+a secondary model whose calibration quality should be verified.
+
+%% ============================================================
+\chapter{Decision Trees}
+\label{ch:dt}
+%% ============================================================
+
+\section{Theoretical Foundations}
+
+The CART (Classification and Regression Trees) algorithm \cite{breiman_cart}
+recursively partitions feature space by selecting, at each internal node, the
+feature and threshold that maximally reduce an impurity measure. The most common
+impurity criterion for classification is Gini impurity:
+
+\begin{equation}
+  \text{Gini}(t) = 1 - \sum_{k=1}^{K} p(k \mid t)^2
+  \label{eq:gini}
+\end{equation}
+
+where $p(k \mid t)$ is the proportion of class $k$ samples reaching node $t$.
+Gini impurity is zero when a node contains samples from only one class (pure node)
+and reaches its maximum of $0.5$ for a balanced binary split. At each step the
+algorithm evaluates all $d \times (n-1)$ possible feature--threshold combinations
+and selects the split that produces the largest weighted decrease in impurity
+across the two child nodes.
+
+An alternative criterion is information gain based on Shannon entropy:
+$H(t) = -\sum_k p(k|t) \log_2 p(k|t)$. In practice, Gini and entropy produce
+nearly identical splits on most datasets including WDBC.
+
+\section{Overfitting and Pruning}
+
+Decision trees are prone to overfitting because an unpruned tree can grow until
+every leaf contains a single sample, perfectly memorising the training set while
+failing to generalise. Two families of techniques address this:
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Pre-pruning (early stopping):} Constraints such as
+    \texttt{max\_depth}, \texttt{min\_samples\_split}, and
+    \texttt{min\_samples\_leaf} halt tree growth before full memorisation occurs.
+  \item \textbf{Post-pruning:} The tree is grown fully, then branches that do
+    not improve validation performance are removed. Cost-complexity pruning
+    (\texttt{ccp\_alpha} in scikit-learn) is the standard method, adding a penalty
+    proportional to the number of leaves.
+\end{itemize}
+For the WDBC dataset, pre-pruning with $\texttt{max\_depth} \leq 5$ is the
+most common approach in the literature.
+
+\section{Performance on WDBC}
+
+Unpruned trees overfit on WDBC, achieving near-100\% training accuracy with
+substantial generalisation loss (often 5--8\% accuracy drop on test data).
+Depth-limited trees ($\text{max\_depth} \leq 5$) consistently achieve 92--96\%
+test accuracy while remaining fully interpretable
+\cite{lavanya2011dt_breast, wu2008top10}. This accuracy range places Decision
+Trees below SVM and Random Forest but above naive Bayes on WDBC.
+
+\section{Interpretability}
+
+Decision trees express classification rules in plain language directly readable
+by clinicians: \emph{``if worst concave points $>$ 0.16 and worst perimeter $>$ 105,
+predict Malignant''}. Rudin \cite{rudin2019interpretability} identifies this
+property as critical for high-stakes clinical decision support, where practitioners
+must verify and justify automated predictions. The entire decision path from root
+to leaf can be extracted and presented as a sequence of human-readable conditions,
+enabling clinicians to audit every classification. This transparency advantage is
+unmatched by any other algorithm reviewed here.
+
+%% ============================================================
+\chapter{Random Forests}
+\label{ch:rf}
+%% ============================================================
+
+\section{Theoretical Foundations}
+
+Introduced by Breiman \cite{breiman2001random}, Random Forest addresses the high
+variance of individual decision trees through bootstrap aggregation (bagging) combined
+with random feature subsampling at each split. Given $B$ trees trained on
+independently sampled bootstrap datasets $\mathcal{D}_b$:
+
+\begin{equation}
+  \hat{f}(\mathbf{x}) = \frac{1}{B} \sum_{b=1}^{B} T_b(\mathbf{x})
+  \label{eq:rf}
+\end{equation}
+
+where $T_b(\mathbf{x})$ is the $b$-th tree's prediction. Each tree is trained on
+a bootstrap sample (sampling with replacement) of size $n$ from the training set,
+and at each split only a random subset of $m = \lfloor\sqrt{d}\rfloor$ features
+(for classification) is considered. The ensemble reduces variance without
+increasing bias, yielding lower generalisation error than any individual
+constituent tree.
+
+The key theoretical insight is that averaging multiple decorrelated estimators
+reduces the variance of the ensemble by a factor proportional to the pairwise
+correlation $\rho$ between trees: $\text{Var}(\hat{f}) = \rho\sigma^2 +
+\frac{1-\rho}{B}\sigma^2$. Random feature subsampling reduces $\rho$, enabling
+the ensemble to achieve lower variance than simple bagging alone.
+
+\section{Out-of-Bag Estimation}
+
+Each bootstrap sample leaves out approximately 36.8\% of training observations
+(the out-of-bag, or OOB, samples). These OOB samples provide a built-in
+cross-validation estimate: each training observation is classified using only the
+trees for which it was out-of-bag, yielding an unbiased generalisation error
+estimate without requiring a separate validation set. Breiman
+\cite{breiman2001random} showed that OOB error converges to the leave-one-out
+cross-validation error asymptotically.
+
+\section{Performance on WDBC}
+
+Random Forest is consistently among the highest-performing classifiers on WDBC.
+Chaurasia and Pal \cite{chaurasia2014data} reported 97.13\% accuracy.
+Osman \cite{osman2020comparison} reported the highest AUC of 0.997 among seven
+classifiers, establishing Random Forest as a top contender for WDBC classification.
+
+\section{Feature Importance}
+
+Feature importance analysis by multiple authors
+\cite{osman2020comparison, chaurasia2014data} consistently identifies
+\textit{worst concave points}, \textit{worst perimeter}, and
+\textit{mean concave points} as the three most discriminative features. This
+consistency across independent studies strengthens confidence in the biological
+relevance of these morphological indicators.
+
+Random Forest provides two built-in importance measures: Mean Decrease in Impurity
+(MDI), which sums the total Gini reduction from splits on each feature, and
+Permutation Importance, which measures the increase in OOB error when a feature's
+values are randomly shuffled. MDI is computationally cheaper but can overestimate
+the importance of continuous or high-cardinality features; permutation importance
+is more robust but requires additional computation.
+
+\section{Hyperparameter Robustness}
+
+Fernandez-Delgado et al.\ \cite{fernandez_delgado2014} demonstrated through a
+large-scale 179-dataset benchmark that Random Forest is the most robust
+high-performing classifier across diverse domains. On WDBC specifically, the key
+hyperparameters are: number of trees $B$ (typically 100--500; diminishing returns
+beyond 200), maximum depth (often left unlimited), maximum features per split
+($\sqrt{d}$ or $\log_2 d$), and minimum samples per leaf. Grid search over these
+parameters typically yields 0.5--1.5\% AUC improvement over default settings.
+
+%% ============================================================
+\chapter{K-Nearest Neighbours}
+\label{ch:knn}
+%% ============================================================
+
+\section{Theoretical Foundations}
+
+K-Nearest Neighbours (KNN) \cite{cover_knn} classifies a query $\mathbf{x}$ by
+majority vote among its $K$ nearest training points:
+
+\begin{equation}
+  \hat{y} = \underset{c}{\arg\max} \sum_{i \in \mathcal{N}_K(\mathbf{x})}
+  \mathbf{1}[y_i = c]
+  \label{eq:knn}
+\end{equation}
+
+KNN is non-parametric and instance-based---it stores the entire training set and
+performs no explicit model fitting during training. Classification occurs entirely
+at prediction time by computing distances from the query to all stored training
+points and selecting the $K$ closest. The Minkowski distance with $p=2$ (Euclidean
+distance) is the most common choice:
+$d(\mathbf{x}_i, \mathbf{x}_j) = \sqrt{\sum_{d=1}^{D}(x_{id} - x_{jd})^2}$.
+
+Feature normalisation is essential because KNN distances are scale-sensitive:
+features with larger numeric ranges will disproportionately dominate the distance
+calculation \cite{aha_knn}. StandardScaler (zero mean, unit variance) is the
+standard preprocessing step for KNN on WDBC.
+
+\section{Choice of $K$}
+
+The hyperparameter $K$ controls the bias-variance trade-off: small $K$ values
+(e.g., $K=1$) produce complex, low-bias decision boundaries that are sensitive to
+noise, while large $K$ values smooth the boundary, increasing bias but reducing
+variance. For the WDBC dataset, $K \in [3, 7]$ is the range most frequently
+reported in the literature. Cross-validation over $K$ values from 1 to 20 is
+standard practice to identify the optimal value for a given train-test split.
+
+Weighted KNN, where closer neighbours contribute more to the vote (typically using
+inverse distance weighting), can further improve performance by reducing the
+influence of distant, potentially misleading neighbours.
+
+\section{Performance on WDBC}
+
+KNN performs competitively on WDBC after feature standardisation, typically achieving
+93--96\% accuracy for $K \in [3, 7]$ \cite{garcia2012knn_breast}. Its primary
+limitations are: (1)~sensitivity to the choice of $K$ and the distance metric;
+(2)~$O(nd)$ prediction complexity, where $n$ is the number of training samples and
+$d$ the number of features, making deployment at scale computationally costly; and
+(3)~limited explainability, as predictions are based on proximity in feature space
+without an explicit parametric model or decision rules.
+
+Despite these limitations, KNN serves as an important non-parametric baseline: its
+competitive accuracy on WDBC confirms that the 30-feature representation contains
+strong local structure that can be exploited even without model fitting.
+
+%% ============================================================
+\chapter{Data Preprocessing}
+\label{ch:preprocessing}
+%% ============================================================
+
+Reproducible preprocessing is critical for fair model comparison and forms the
+foundation of any rigorous experimental study. The standard pipeline applied
+across the surveyed literature comprises:
+
+\begin{enumerate}[leftmargin=2.5em, itemsep=4pt]
+  \item \textbf{Missing value check.} The WDBC dataset contains no missing values,
+        eliminating the need for imputation. This is a significant advantage over
+        many clinical datasets where missing data handling can introduce bias.
+  \item \textbf{Feature scaling.} StandardScaler (zero mean, unit variance) is
+        applied to all 30 features. This step is essential for distance-based
+        algorithms (SVM, KNN) and beneficial for LR convergence speed
+        \cite{hastie_esl}. Without scaling, features with large numeric ranges
+        (e.g., area, which ranges from 143 to 2501) would dominate features with
+        small ranges (e.g., smoothness, which ranges from 0.05 to 0.16).
+  \item \textbf{Label encoding.} Malignant = 0, Benign = 1 (scikit-learn default
+        mapping from the \texttt{load\_breast\_cancer()} function). This convention
+        defines class~1 as the positive class in standard metrics.
+  \item \textbf{Stratified train--test split.} An 80/20 or 70/15/15 stratified
+        split preserves the original class ratio (37.3\% malignant / 62.7\% benign)
+        in all subsets, preventing sampling bias.
+  \item \textbf{Outlier analysis.} Although not always performed, boxplot and
+        Z-score analysis of the WDBC features reveals that ``worst'' features
+        exhibit right-skewed distributions with outliers corresponding to
+        particularly aggressive tumours. These outliers should not be removed, as
+        they represent clinically important extreme cases.
+\end{enumerate}
+
+Scaling is fitted \emph{only} on training data and then applied to the test set,
+preventing information leakage from the test distribution into model training.
+This discipline is frequently violated in published studies where the scaler is
+fitted on the entire dataset before splitting, leading to optimistically biased
+performance estimates.
+
+%% ============================================================
+\chapter{Evaluation Methodology}
+\label{ch:methodology}
+%% ============================================================
+
+\section{Data Partitioning and Cross-Validation}
+
+A three-way stratified split (train / validation / test) is the gold standard for
+model development and prevents data leakage between the model selection and final
+evaluation stages \cite{hastie_esl}. The training set is used for model fitting,
+the validation set for hyperparameter tuning and model selection, and the test set
+is reserved for a single final unbiased performance estimate. This three-way split
+is preferable to a simple two-way split because it prevents the test set from
+influencing model selection decisions.
+
+$k$-fold stratified cross-validation ($k = 10$ typically) is used within the
+training set for hyperparameter selection. In each fold, the training data is
+partitioned into $k$ subsets; the model is trained on $k-1$ subsets and evaluated
+on the remaining one. This process is repeated $k$ times, and the results are
+averaged to produce a robust performance estimate. Kohavi \cite{kohavi1995crossval}
+demonstrated empirically that 10-fold CV provides an optimal bias-variance trade-off
+for accuracy estimation across a wide range of dataset sizes. Stratification ensures
+that each fold maintains the same class distribution as the full dataset, which is
+particularly important for imbalanced datasets like WDBC.
+
+Repeated stratified $k$-fold CV (repeating the entire $k$-fold procedure multiple
+times with different random partitions) further reduces the variance of the
+performance estimate at the cost of additional computation.
+
+\section{Evaluation Metrics}
+
+Standard metrics derived from the confusion matrix:
+
+\begin{equation}
+  \text{Accuracy} = \frac{TP + TN}{TP + TN + FP + FN}
+\end{equation}
+
+\begin{equation}
+  \text{Precision} = \frac{TP}{TP + FP}, \qquad
+  \text{Recall} = \frac{TP}{TP + FN}, \qquad
+  F_1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}
+\end{equation}
+
+\begin{equation}
+  \text{ROC-AUC} = \int_0^1 \text{TPR}(t)\, d[\text{FPR}(t)]
+\end{equation}
+\noindent\cite{fawcett2006roc}
+
+In breast cancer screening, a \textbf{False Negative} (missed malignancy) is
+catastrophically more costly than a \textbf{False Positive} (unnecessary follow-up).
+Richards et al.\ \cite{delays_breast_cancer} showed that diagnostic delays of
+$\geq$3 months significantly reduce survival. Therefore, \textbf{Recall} and
+\textbf{ROC-AUC} take priority over Accuracy in all model comparisons in this study.
+
+\section{Decision Threshold Optimisation}
+
+The default threshold $\tau = 0.5$ is not optimal for cancer screening.
+Radivojac et al.\ \cite{radivojac2011threshold} demonstrate that threshold selection
+should be guided by the clinical cost ratio of false negatives to false positives.
+The threshold maximising $F_1$, or equivalently achieving minimum acceptable precision
+while maximising recall, provides a practical optimum.
+
+\section{Statistical Significance Testing --- McNemar's Test}
+
+When comparing two classifiers on the same test set, the observed performance
+difference may be attributable to chance. McNemar's test \cite{mcnemar1947} tests
+the null hypothesis that two classifiers make errors on identical samples:
+
+\begin{equation}
+  \chi^2 = \frac{(|b - c| - 1)^2}{b + c}
+  \sim \chi^2_1
+  \label{eq:mcnemar}
+\end{equation}
+
+where $b$ = samples correct by model A only, $c$ = samples correct by model B only.
+A p-value $< 0.05$ rejects the null hypothesis, confirming a statistically
+significant performance difference \cite{dietterich1998stat}.
+
+\section{Model Calibration}
+
+A well-calibrated classifier satisfies: predicted probability $\hat{p}$ corresponds
+to empirical positive frequency $p$. Calibration is assessed using reliability
+diagrams (calibration curves) \cite{degroot_calibration}. Platt scaling
+\cite{platt1999} and isotonic regression \cite{zadrozny2002calibrated} are
+standard post-hoc calibration techniques. Calibration is essential in clinical
+settings where probability scores directly inform treatment decisions.
+
+%% ============================================================
+\chapter{Feature Importance and Explainability}
+\label{ch:explainability}
+%% ============================================================
+
+\section{Random Forest Feature Importance (MDI)}
+
+The Mean Decrease in Impurity (MDI) sums total Gini impurity reduction attributable
+to each feature across all trees \cite{breiman2001random}. Formally, the importance
+of feature $j$ is:
+$\text{Imp}(j) = \sum_{t \in \text{nodes using } j} \Delta\text{Gini}(t)$,
+normalised so that all feature importances sum to one. While computationally
+efficient and readily available in scikit-learn via \texttt{feature\_importances\_},
+MDI overestimates the importance of high-cardinality or continuous features
+\cite{strobl_mdi_bias} because such features offer more potential split points.
+
+Permutation importance \cite{fisher_permutation} provides a more robust
+model-agnostic alternative: it measures the increase in prediction error when a
+single feature's values are randomly shuffled, breaking its association with the
+target. Features that cause a large increase in error when shuffled are important.
+This approach works with any model and any performance metric.
+
+\section{SHAP Values --- Gold Standard for Explainability}
+
+SHAP (SHapley Additive exPlanations) \cite{lundberg_shap} provides a theoretically
+grounded unified framework for model explanation based on Shapley values from
+cooperative game theory. The fundamental idea is to treat each feature as a
+``player'' in a cooperative game where the ``payout'' is the model's prediction,
+and to fairly distribute credit for the prediction among all features.
+
+For model $f$, the SHAP value of feature $j$ for instance $\mathbf{x}$ is:
+
+\begin{equation}
+  \phi_j = \sum_{S \subseteq \mathcal{F} \setminus \{j\}}
+  \frac{|S|!\,(|\mathcal{F}| - |S| - 1)!}{|\mathcal{F}|!}
+  \Bigl[f_{S \cup \{j\}}(\mathbf{x}_{S \cup \{j\}})
+        - f_S(\mathbf{x}_S)\Bigr]
+  \label{eq:shap}
+\end{equation}
+
+where $\mathcal{F}$ is the full feature set and $S$ ranges over all subsets
+excluding $j$. The SHAP value $\phi_j$ represents the average marginal
+contribution of feature $j$ across all possible orderings of features.
+
+SHAP satisfies three desirable axioms: \emph{local accuracy} (SHAP values sum to
+the difference between the prediction and the average prediction), \emph{missingness}
+(features that do not contribute receive zero attribution), and \emph{consistency}
+(if a feature's contribution increases in a new model, its SHAP value does not
+decrease) \cite{lundberg_shap}.
+
+TreeSHAP \cite{lundberg_treeshap} provides exact SHAP values for tree ensembles in
+$O(TLD^2)$ time (where $T$ is the number of trees, $L$ the number of leaves, and
+$D$ the tree depth), making it practical for the WDBC dataset. SHAP outputs include
+beeswarm plots (global feature impact ranked by magnitude), bar charts (mean
+absolute SHAP values), waterfall diagrams (per-sample step-by-step explanation),
+and dependence plots (feature value vs.\ SHAP value). These visualisations have
+become standard reporting in medical ML \cite{chen2022interpretable_ml} and provide
+both the global and local interpretability required for clinical deployment.
+
+%% ============================================================
+\chapter{Comparative Performance on WDBC}
+\label{ch:comparison}
+%% ============================================================
+
+Table~\ref{tab:litcomparison} summarises reported classification performance from
+selected peer-reviewed publications on the WDBC dataset.
+
+\begin{table}[H]
+  \centering
+  \caption{Reported Performance of Classical ML Classifiers on WDBC (Selected Literature)}
+  \label{tab:litcomparison}
+  \small
+  \begin{tabularx}{\textwidth}{llccc>{\raggedright\arraybackslash}X}
+    \toprule
+    \textbf{Study} & \textbf{Classifier} & \textbf{Acc.}
+    & \textbf{AUC} & \textbf{CV} & \textbf{Notes} \\
+    \midrule
+    Mangasarian et al.\ (1995) \cite{mangasarian1995breast}
+      & SVM (linear)   & 97.5\%  & ---   & ---    & Feature selection \\
+    Akay (2009) \cite{akay2009svm_breast}
+      & SVM (RBF)      & 99.51\% & ---   & 10-fold & 9-feature subset \\
+    Salama et al.\ (2012) \cite{salama2012comparative}
+      & Logistic Reg.  & 96.6\%  & 0.979 & 10-fold & Full feature set \\
+    Chaurasia \& Pal (2014) \cite{chaurasia2014data}
+      & Random Forest  & 97.13\% & ---   & hold-out & Full feature set \\
+    Lavanya \& Rani (2011) \cite{lavanya2011dt_breast}
+      & Decision Tree  & 93.7\%  & ---   & hold-out & CART, depth-limited \\
+    Garcia et al.\ (2012) \cite{garcia2012knn_breast}
+      & KNN ($K{=}5$)  & 95.3\%  & 0.982 & hold-out & Euclidean distance \\
+    Osman (2020) \cite{osman2020comparison}
+      & Random Forest  & 98.2\%  & \textbf{0.997} & 5-fold & Best of 7 classifiers \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The literature consistently indicates that Random Forest and SVM (RBF kernel) are
+the highest-performing classical methods, with accuracy above 97\% and AUC
+approaching 0.999. KNN and LR are competitive baselines, while Decision Trees
+prioritise interpretability over raw performance.
+
+%% ============================================================
+\chapter{Research Gaps and Study Motivation}
+\label{ch:gaps}
+%% ============================================================
+
+Despite extensive prior work on WDBC classification, the following methodological
+gaps remain unaddressed in most published studies.
+
+\begin{enumerate}[leftmargin=2.5em, itemsep=8pt]
+
+  \item \textbf{Incomplete metric reporting.}
+  The majority of studies report only accuracy, omitting Recall and Precision---
+  the clinically most important metrics \cite{sokolova2009metrics}. A comprehensive
+  study reporting all five standard metrics (Accuracy, Precision, Recall, F1, AUC)
+  on a unified experimental framework is of direct clinical value. Without Recall
+  reporting, it is impossible to assess how many malignant cases a model misses,
+  which is the most dangerous failure mode in cancer screening.
+
+  \item \textbf{Absence of decision threshold analysis.}
+  Few studies investigate the effect of decision threshold selection on the
+  precision-recall trade-off, despite its direct relevance to clinical deployment
+  \cite{radivojac2011threshold}. The default threshold of 0.5 is suboptimal in a
+  medical screening context where the cost of a false negative is orders of
+  magnitude greater than the cost of a false positive. Systematic threshold
+  analysis using precision-recall curves would enable clinicians to select
+  operating points appropriate for their clinical context.
+
+  \item \textbf{Limited calibration assessment.}
+  Model calibration---whether predicted probabilities are reliable---is rarely
+  assessed in WDBC studies, despite being essential for clinical risk scoring
+  \cite{degroot_calibration}. Reliability diagrams are absent from most papers.
+  Without calibration verification, a model's 80\% malignancy prediction may
+  correspond to anything from 50\% to 95\% true malignancy rate, rendering the
+  probability score clinically meaningless.
+
+  \item \textbf{Absence of statistical significance testing.}
+  Most comparative studies report aggregate metrics without formal significance
+  tests (e.g., McNemar's test), making it impossible to determine whether observed
+  performance differences are meaningful or attributable to
+  chance \cite{dietterich1998stat}. A 1\% accuracy difference between two models
+  on an 86-sample test set may well be within the range of random variation;
+  without statistical testing, such differences cannot be reliably interpreted.
+
+  \item \textbf{Limited explainability analysis.}
+  SHAP-based explanation of breast cancer predictions on WDBC is absent from
+  most classical ML studies, despite being increasingly required for regulatory
+  compliance and clinical trust in AI-assisted diagnosis
+  \cite{lundberg_shap, chen2022interpretable_ml}. Feature importance alone is
+  insufficient; per-patient explanations are needed to support individual
+  clinical decisions and enable informed consent.
+
+\end{enumerate}
+
+The experimental component of this thesis directly addresses all five gaps
+within a unified reproducible pipeline, providing a comprehensive benchmark that
+meets both scientific rigour and clinical relevance standards.
+
+%% ============================================================
+\chapter{Conclusion}
+\label{ch:conclusion}
+%% ============================================================
+
+This literature review has surveyed the principal algorithms, datasets, and
+evaluation methodologies relevant to breast cancer classification using the WDBC
+dataset. The following conclusions are drawn:
+
+\begin{itemize}[leftmargin=2.5em, itemsep=5pt]
+
+  \item Classical ML algorithms are well-suited to WDBC tabular classification.
+        Random Forest and SVM (RBF kernel) consistently achieve the highest
+        performance, with AUC values approaching 0.999. This confirms that
+        well-engineered classical methods remain competitive with more complex
+        approaches on structured datasets of modest size.
+
+  \item Feature importance and SHAP analysis across multiple studies consistently
+        identify concavity-related nucleus features (worst concave points, worst
+        perimeter, mean concave points) as the most diagnostically informative,
+        which aligns with established pathological understanding that irregular
+        nuclear contours are a hallmark of malignancy.
+
+  \item The primary clinical imperative---maximising Recall to minimise missed
+        malignancies---necessitates explicit threshold optimisation and
+        recall-oriented reporting. These methodological considerations are
+        underrepresented in existing WDBC literature, creating a gap between
+        algorithmic research and clinical deployment requirements.
+
+  \item Model calibration and McNemar's significance testing substantially increase
+        the clinical credibility of comparative ML studies and should be standard
+        practice in all medical ML benchmarks.
+
+  \item SHAP values provide the theoretically rigorous, clinically interpretable
+        explanation required for ML models in medical decision support. Their
+        adoption in classical breast cancer ML studies remains limited, presenting
+        an opportunity for meaningful research contribution.
+
+  \item Data preprocessing discipline---particularly fitting scalers only on
+        training data and maintaining strict train/validation/test separation---is
+        essential for honest performance estimation but is frequently violated
+        in published studies.
+
+\end{itemize}
+
+The experimental thesis informed by this review employs all five algorithms within
+a unified evaluation pipeline that addresses each identified research gap,
+contributing a reproducible, clinically-relevant comparative benchmark for breast
+cancer classification on the WDBC dataset. The pipeline includes stratified
+three-way splitting, 10-fold cross-validation, GridSearchCV hyperparameter tuning,
+complete five-metric reporting, and feature importance analysis---providing the
+comprehensive experimental framework that the surveyed literature lacks.
+
+%% ── References ───────────────────────────────────────────────────────────────
+\newpage
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}

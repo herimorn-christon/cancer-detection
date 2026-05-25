@@ -1,0 +1,56 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Class distribution and feature histograms by diagnosis (Jupyter notebook output)}}{14}{figure.caption.9}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Feature correlation heatmap --- mean features and target (notebook output)}}{14}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Synthetic FNA cell nuclei --- benign (regular, small) vs malignant (irregular, large, high concavity)}}{15}{figure.caption.11}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Radar charts and feature profiles --- malignant vs benign patient samples (normalised 0--1)}}{16}{figure.caption.12}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces End-to-end clinical prediction workflow}}{16}{figure.caption.13}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces UML Activity Diagram --- prediction workflow with swim lanes}}{17}{figure.caption.14}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces UML Use Case Diagram --- three actors and system interactions}}{19}{figure.caption.16}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Three-tier system architecture}}{20}{figure.caption.17}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces UML Sequence Diagram --- authentication and token-based request flow}}{21}{figure.caption.18}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces UML Sequence Diagram --- prediction submission and patient reading flow}}{22}{figure.caption.19}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces UML Class Diagram --- backend logical entities and relationships}}{23}{figure.caption.21}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Entity-Relationship Diagram --- database schema}}{24}{figure.caption.22}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Login page --- Sign In tab with demo accounts panel}}{26}{figure.caption.26}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Registration form --- public patient self-registration}}{26}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.8}{\ignorespaces Login form filled with credentials ready for authentication}}{27}{figure.caption.28}%
+\contentsline {figure}{\numberline {4.9}{\ignorespaces Admin Overview dashboard --- sidebar navigation, stats cards, and best model panel}}{27}{figure.caption.29}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Boxplots of the top six mean features by diagnosis (notebook output)}}{31}{figure.caption.31}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Violin plots showing feature distributions by diagnosis (notebook output)}}{31}{figure.caption.32}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Pairplot of the top-5 most discriminative features (notebook output)}}{32}{figure.caption.33}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Decision Tree learned classification rules (max\_depth = 5)}}{32}{figure.caption.34}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Admin --- Model Comparison page showing all 5 models with full metrics}}{35}{figure.caption.36}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Admin --- Feature Importance page with Random Forest importance ranking}}{35}{figure.caption.37}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Admin --- Dataset Info page showing WDBC statistics and methodology}}{36}{figure.caption.38}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Admin --- All Predictions table with doctor and patient assignment}}{36}{figure.caption.39}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Admin --- User Management page with register form}}{37}{figure.caption.40}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Admin --- Prediction Tool accessible from the admin sidebar}}{37}{figure.caption.41}%
+\contentsline {figure}{\numberline {5.11}{\ignorespaces Doctor --- Prediction Tool with empty form and patient assignment panel}}{38}{figure.caption.42}%
+\contentsline {figure}{\numberline {5.12}{\ignorespaces Doctor --- Form filled with benign average values via the refill function}}{38}{figure.caption.43}%
+\contentsline {figure}{\numberline {5.13}{\ignorespaces Doctor --- Benign prediction result with confidence score and Z-scores}}{39}{figure.caption.44}%
+\contentsline {figure}{\numberline {5.14}{\ignorespaces Doctor --- Prediction history showing all past predictions}}{39}{figure.caption.45}%
+\contentsline {figure}{\numberline {5.15}{\ignorespaces Doctor --- Malignant prediction result with high Z-score features highlighted}}{40}{figure.caption.46}%
+\contentsline {figure}{\numberline {5.16}{\ignorespaces Patient --- Expanded reading card with probability bars and Z-score table}}{40}{figure.caption.47}%
+\contentsline {figure}{\numberline {5.17}{\ignorespaces Doctor --- Additional malignant prediction demonstrating consistent result display}}{41}{figure.caption.48}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces 10-fold cross-validation scores --- heatmap and accuracy comparison (notebook output)}}{45}{figure.caption.54}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Model comparison as displayed in the Admin dashboard}}{46}{figure.caption.56}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Model performance comparison --- all metrics (notebook output)}}{46}{figure.caption.57}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces ROC curves for all five models on the validation set (notebook output)}}{47}{figure.caption.58}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Precision-Recall curves for all five models (notebook output)}}{47}{figure.caption.59}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Feature importance visualisation in the Admin dashboard}}{49}{figure.caption.62}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Top 15 feature importances --- Random Forest (notebook output)}}{49}{figure.caption.63}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces SHAP beeswarm summary --- feature contributions across all samples}}{50}{figure.caption.64}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces SHAP mean absolute value feature importance (notebook output)}}{51}{figure.caption.65}%
+\contentsline {figure}{\numberline {6.10}{\ignorespaces SHAP waterfall --- individual malignant prediction explanation}}{52}{figure.caption.66}%
+\contentsline {figure}{\numberline {6.11}{\ignorespaces Learning curves for LR, SVM, and RF --- bias/variance analysis}}{52}{figure.caption.67}%
+\contentsline {figure}{\numberline {6.12}{\ignorespaces Threshold optimisation --- precision/recall/F1 vs decision threshold}}{53}{figure.caption.68}%
+\contentsline {figure}{\numberline {6.13}{\ignorespaces Calibration curves and predicted probability distribution (notebook output)}}{53}{figure.caption.69}%
+\contentsline {figure}{\numberline {6.14}{\ignorespaces Confusion matrix --- Logistic Regression on the test set (notebook output)}}{55}{figure.caption.73}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

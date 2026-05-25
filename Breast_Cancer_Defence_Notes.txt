@@ -1,0 +1,41 @@
+Breast Cancer Defence Speaking Notes
+======================================
+
+Slide 1 - Title
+Open with the thesis title and immediately state the result: Logistic Regression reached 98.84% test accuracy and 100% recall for malignant cases.
+
+Slide 2 - Overview
+Tell the panel you will move from motivation, to data and method, then results, validation, and future work.
+
+Slide 3 - Background and Problem
+Emphasise that in cancer screening false negatives are the most dangerous error, so recall is central.
+
+Slide 4 - Dataset and Feature Space
+Explain WDBC, the 569 cases, the 30 numerical features, and the meaning of mean, standard error, and worst-value descriptors.
+
+Slide 5 - Methodology
+Describe the train/validation/test split, scaling, five models, 10-fold cross-validation, and tuning for SVM and Random Forest.
+
+Slide 6 - Architecture
+Walk through the frontend, backend, and saved model, then explain the Admin, Doctor, and Patient roles.
+
+Slide 7 - Interfaces
+Use the screenshots to show that the thesis is implemented as a real system, not just a notebook experiment.
+
+Slide 8 - Model Comparison
+Point out that Logistic Regression leads on recall and F1 while SVM is only marginally ahead on AUC.
+
+Slide 9 - Final Results
+State the held-out test metrics and explain why recall and Precision-Recall interpretation matter more than raw accuracy alone.
+
+Slide 10 - Explainability
+Explain SHAP, feature importance, and patient-facing Z-scores as three layers of interpretability.
+
+Slide 11 - Robustness and Testing
+Use the learning curves to argue good generalisation, then mention threshold tuning, calibration, McNemar's test, and system tests.
+
+Slide 12 - Conclusion
+Summarise the thesis contribution, then acknowledge the main limitations and future work.
+
+Slide 13 - Thank You
+Close and invite questions from the defence panel.

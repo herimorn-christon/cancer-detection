@@ -1,0 +1,117 @@
+{
+  "notebook_models": [
+    {
+      "name": "Logistic Regression",
+      "type": "Linear",
+      "params": "C=1.0, max_iter=1000, penalty=l2",
+      "accuracy": 0.9765,
+      "precision": 0.9818,
+      "recall": 0.9818,
+      "f1_score": 0.9818,
+      "roc_auc": 0.9969,
+      "cv_accuracy_mean": 0.9724,
+      "cv_accuracy_std": 0.0218,
+      "description": "Linear model estimating class probabilities. Best overall — saved as best_breast_cancer_model.pkl.",
+      "is_best": true
+    },
+    {
+      "name": "SVM (RBF Kernel)",
+      "type": "Kernel",
+      "params": "C=1.0, gamma=scale, kernel=rbf",
+      "accuracy": 0.9647,
+      "precision": 0.9636,
+      "recall": 0.9818,
+      "f1_score": 0.9726,
+      "roc_auc": 0.9948,
+      "cv_accuracy_mean": 0.9699,
+      "cv_accuracy_std": 0.0234,
+      "description": "Finds optimal hyperplane with RBF kernel for non-linear boundaries.",
+      "is_best": false
+    },
+    {
+      "name": "Decision Tree",
+      "type": "Tree",
+      "params": "max_depth=5",
+      "accuracy": 0.9412,
+      "precision": 0.9464,
+      "recall": 0.9636,
+      "f1_score": 0.9549,
+      "roc_auc": 0.9497,
+      "cv_accuracy_mean": 0.9372,
+      "cv_accuracy_std": 0.0359,
+      "description": "Tree-based model with feature threshold splits. Pruned with max_depth=5.",
+      "is_best": false
+    },
+    {
+      "name": "Random Forest",
+      "type": "Ensemble",
+      "params": "n_estimators=100",
+      "accuracy": 0.9647,
+      "precision": 0.9818,
+      "recall": 0.9636,
+      "f1_score": 0.9726,
+      "roc_auc": 0.9972,
+      "cv_accuracy_mean": 0.9649,
+      "cv_accuracy_std": 0.0230,
+      "description": "Ensemble of 100 decision trees. Provides feature importance.",
+      "is_best": false
+    },
+    {
+      "name": "K-Nearest Neighbors",
+      "type": "Instance-based",
+      "params": "n_neighbors=5, metric=minkowski",
+      "accuracy": 0.9529,
+      "precision": 0.9643,
+      "recall": 0.9636,
+      "f1_score": 0.9640,
+      "roc_auc": 0.9855,
+      "cv_accuracy_mean": 0.9548,
+      "cv_accuracy_std": 0.0274,
+      "description": "Classifies by majority vote among K nearest neighbours.",
+      "is_best": false
+    }
+  ],
+  "feature_importance": [
+    { "name": "worst concave points", "importance": 0.1521 },
+    { "name": "worst perimeter", "importance": 0.1344 },
+    { "name": "worst radius", "importance": 0.1103 },
+    { "name": "mean concave points", "importance": 0.1082 },
+    { "name": "worst area", "importance": 0.0924 },
+    { "name": "mean concavity", "importance": 0.0613 },
+    { "name": "worst concavity", "importance": 0.0544 },
+    { "name": "mean radius", "importance": 0.0467 },
+    { "name": "mean perimeter", "importance": 0.0459 },
+    { "name": "worst texture", "importance": 0.0213 },
+    { "name": "mean area", "importance": 0.0199 },
+    { "name": "area error", "importance": 0.0189 },
+    { "name": "worst smoothness", "importance": 0.0163 },
+    { "name": "mean texture", "importance": 0.0131 },
+    { "name": "worst symmetry", "importance": 0.0117 }
+  ],
+  "dataset_info": {
+    "name": "Wisconsin Diagnostic Breast Cancer (WDBC)",
+    "source": "sklearn.datasets.load_breast_cancer()",
+    "total_samples": 569,
+    "n_features": 30,
+    "n_malignant": 212,
+    "n_benign": 357,
+    "split": {
+      "train": 398,
+      "validation": 85,
+      "test": 86,
+      "ratio": "70% / 15% / 15%",
+      "strategy": "Stratified",
+      "random_state": 42
+    },
+    "preprocessing": "StandardScaler (fit on train only)",
+    "feature_groups": [
+      { "name": "Mean Features", "indices": "0-9", "count": 10 },
+      { "name": "Standard Error Features", "indices": "10-19", "count": 10 },
+      { "name": "Worst Features", "indices": "20-29", "count": 10 }
+    ],
+    "evaluation_metrics": ["Accuracy", "Precision", "Recall", "F1-Score", "ROC-AUC"],
+    "cross_validation": "10-Fold Stratified CV",
+    "hyperparameter_tuning": "GridSearchCV (RF + SVM)",
+    "explainability": "SHAP values (TreeExplainer)"
+  }
+}

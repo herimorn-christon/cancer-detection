@@ -1,0 +1,25 @@
+\babel@toc {english}{}\relax 
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {3.1}{\ignorespaces End-to-end clinical prediction workflow}}{11}{figure.caption.9}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Three-tier system architecture}}{13}{figure.caption.11}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Login page --- Sign In tab with demo accounts panel}}{16}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Registration form --- public patient self-registration}}{16}{figure.caption.16}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Admin Overview dashboard --- sidebar navigation, stats cards, and best model panel}}{17}{figure.caption.17}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Admin --- Model Comparison page (5 models, full metrics table)}}{23}{figure.caption.20}%
+\contentsline {figure}{\numberline {5.2}{\ignorespaces Admin --- Feature Importance page (Random Forest importance bars)}}{23}{figure.caption.21}%
+\contentsline {figure}{\numberline {5.3}{\ignorespaces Admin --- Dataset Info page (WDBC statistics and methodology)}}{24}{figure.caption.22}%
+\contentsline {figure}{\numberline {5.4}{\ignorespaces Admin --- User Management page with register form}}{24}{figure.caption.23}%
+\contentsline {figure}{\numberline {5.5}{\ignorespaces Doctor --- Prediction Tool with patient assignment panel}}{25}{figure.caption.24}%
+\contentsline {figure}{\numberline {5.6}{\ignorespaces Doctor --- Form filled with benign average values}}{25}{figure.caption.25}%
+\contentsline {figure}{\numberline {5.7}{\ignorespaces Doctor --- Prediction result panel (Benign, confidence, Z-scores)}}{26}{figure.caption.26}%
+\contentsline {figure}{\numberline {5.8}{\ignorespaces Doctor --- Malignant prediction result with high Z-score features}}{26}{figure.caption.27}%
+\contentsline {figure}{\numberline {5.9}{\ignorespaces Patient --- Expanded reading card with probability bars and Z-score table}}{27}{figure.caption.28}%
+\contentsline {figure}{\numberline {5.10}{\ignorespaces Admin --- All Predictions table with doctor and patient assignment}}{27}{figure.caption.29}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Model comparison as displayed in the Admin dashboard}}{32}{figure.caption.36}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Feature importance visualisation in the Admin dashboard}}{34}{figure.caption.39}%
+\addvspace {10\p@ }

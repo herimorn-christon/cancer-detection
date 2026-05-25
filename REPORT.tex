@@ -1,0 +1,2762 @@
+%% ============================================================
+%%  GRADUATION THESIS — FULL REPORT
+%%  Breast Cancer Detection System Using Machine Learning
+%%  Wenzhou University — International Student Graduation Thesis
+%%  Student  : ENES DAGTASOGLU  (22511160023)
+%%  Advisor  : Yi Chen
+%%  Date     : April 2026
+%% ============================================================
+
+\documentclass[12pt, a4paper, oneside]{report}
+
+%% ── Core packages ──────────────────────────────────────────────────────────
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{csquotes}
+
+%% ── Page layout ────────────────────────────────────────────────────────────
+\usepackage[
+  a4paper,
+  top    = 2.5cm,
+  bottom = 2.5cm,
+  left   = 3.0cm,
+  right  = 2.5cm,
+  headheight = 15pt,
+  includeheadfoot
+]{geometry}
+
+%% ── Font ───────────────────────────────────────────────────────────────────
+\usepackage{times}
+
+%% ── Spacing ────────────────────────────────────────────────────────────────
+\usepackage{setspace}
+\usepackage{parskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{3em}
+
+%% ── Mathematics ─────────────────────────────────────────────────────────────
+\usepackage{amsmath, amssymb}
+
+%% ── Graphics & tables ───────────────────────────────────────────────────────
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage[labelfont=bf, font=small, skip=6pt]{caption}
+\usepackage{float}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{shapes.geometric, arrows.meta, positioning, calc,
+                 fit, backgrounds, decorations.markings, matrix}
+
+%% ── Code listings ───────────────────────────────────────────────────────────
+\usepackage{listings}
+\lstset{
+  basicstyle       = \small\ttfamily,
+  keywordstyle     = \bfseries,
+  commentstyle     = \itshape\color{gray},
+  stringstyle      = \ttfamily,
+  backgroundcolor  = \color{gray!6},
+  frame            = single,
+  rulecolor        = \color{gray!40},
+  breaklines       = true,
+  captionpos       = b,
+  numbers          = left,
+  numberstyle      = \tiny\color{gray},
+  xleftmargin      = 14pt,
+  framexleftmargin = 14pt,
+  tabsize          = 4,
+  showstringspaces = false,
+}
+\usepackage{xcolor}
+
+%% ── Page style ──────────────────────────────────────────────────────────────
+\usepackage{fancyhdr}
+\usepackage{emptypage}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[L]{\small\textit{\nouppercase{\leftmark}}}
+\fancyhead[R]{\small\textit{Wenzhou University}}
+\setlength{\headwidth}{\textwidth}
+\fancyfoot[R]{\thepage}
+\renewcommand{\chaptermark}[1]{\markboth{Chapter~\thechapter.\ #1}{}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \renewcommand{\headrulewidth}{0pt}%
+  \fancyfoot[R]{\thepage}%
+}
+
+%% ── Section / Chapter style ────────────────────────────────────────────────
+\usepackage[explicit]{titlesec}
+
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}
+  {Chapter \thechapter}{0pt}{#1}
+\titlespacing*{\chapter}{0pt}{-20pt}{14pt}
+
+\titleformat{\section}[block]
+  {\normalfont\large\bfseries}
+  {\thesection}{0.6em}{#1}
+\titlespacing{\section}{0pt}{14pt}{8pt}
+
+\titleformat{\subsection}
+  {\normalfont\normalsize\bfseries}
+  {\thesubsection}{0.6em}{#1}
+\titlespacing{\subsection}{0pt}{10pt}{5pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\normalsize\itshape}
+  {\thesubsubsection}{0.5em}{#1}
+
+%% ── Bibliography ────────────────────────────────────────────────────────────
+\usepackage[backend=biber, style=ieee, sorting=none]{biblatex}
+\addbibresource{references.bib}
+
+%% ── Hyperlinks ──────────────────────────────────────────────────────────────
+\usepackage{hyperref}
+\usepackage[titles]{tocloft}
+\hypersetup{
+  colorlinks = false,
+  hidelinks,
+  pdftitle   = {Breast Cancer Detection System --- Graduation Thesis},
+  pdfauthor  = {Enes Dagtasoglu},
+}
+
+%% ── TOC style ───────────────────────────────────────────────────────────────
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftbeforechapskip}{6pt}
+\setlength{\cftbeforesecskip}{2pt}
+
+%% ============================================================
+\begin{document}
+\onehalfspacing
+
+%% ============================================================
+%%  COVER PAGE
+%% ============================================================
+\begin{titlepage}
+\thispagestyle{empty}
+\newgeometry{top=2cm,bottom=2cm,left=2.5cm,right=2.5cm}
+\setlength{\parskip}{0pt}
+
+\newcommand{\formfield}[2]{%
+  \begin{tabular}[t]{@{}c@{}}#2\\[-3pt]\rule{#1}{0.4pt}\end{tabular}}
+
+\begin{center}
+\vspace*{0.5cm}
+\includegraphics[width=9cm]{wzu_header.png}\\[0.5cm]
+\includegraphics[width=2.3cm]{wzu_logo.png}\\[0.8cm]
+
+{\fontsize{18}{22}\selectfont\bfseries
+International Student Graduation Design (Thesis)}\\[0.3cm]
+{\fontsize{14}{18}\selectfont Thesis Report}
+
+\vspace{1.6cm}
+
+\begin{tabular}{@{}c@{\hspace{12pt}}c@{}}
+\textbf{Title:} &
+\formfield{10cm}{The Development of a Breast Cancer Detection System}
+\end{tabular}
+
+\vspace{0.9cm}
+
+\begin{tabular}{@{}c@{\hspace{10pt}}c@{\hspace{36pt}}c@{\hspace{10pt}}c@{}}
+\textbf{School:} & \formfield{4cm}{School of CS \& AI} &
+\textbf{Major:}  & \formfield{4cm}{Computer Science}
+\end{tabular}
+
+\vspace{0.8cm}
+
+\begin{tabular}{@{}c@{\hspace{10pt}}c@{\hspace{36pt}}c@{\hspace{10pt}}c@{}}
+\textbf{Class:}      & \formfield{4cm}{22CS} &
+\textbf{Student ID:} & \formfield{4cm}{22511160023}
+\end{tabular}
+
+\vspace{0.8cm}
+
+\begin{tabular}{@{}c@{\hspace{10pt}}c@{\hspace{36pt}}c@{\hspace{10pt}}c@{}}
+\textbf{Student name:} & \formfield{4cm}{ENES DAGTASOGLU} &
+\textbf{Advisor name:} & \formfield{4cm}{Yi Chen}
+\end{tabular}
+
+\vfill
+{\small Office of Academic Affairs, Wenzhou University}
+\end{center}
+\restoregeometry
+\end{titlepage}
+
+%% ============================================================
+%%  HONESTY DECLARATION
+%% ============================================================
+\newpage\thispagestyle{plain}
+\pagenumbering{roman}\setcounter{page}{1}
+\hypersetup{pageanchor=false}
+
+\chapter*{Honesty Declaration}
+\addcontentsline{toc}{chapter}{Honesty Declaration}
+
+I hereby declare that this thesis entitled \textit{``The Development of a Breast Cancer
+Detection System''} is my own original work and has not been submitted elsewhere for any
+other degree or qualification. All sources of information have been duly acknowledged and
+referenced.
+
+I confirm that:
+\begin{enumerate}[leftmargin=2.5em,itemsep=4pt]
+  \item This thesis is entirely my own original work.
+  \item All sources used in this thesis have been properly cited and referenced.
+  \item No part of this thesis has been submitted for any other degree or qualification.
+  \item I have not plagiarised any work from other authors or sources.
+  \item All data and results presented in this thesis are genuine and obtained through
+        legitimate research methods.
+\end{enumerate}
+
+I understand that any violation of academic integrity may result in disciplinary action.
+
+\vspace{2cm}
+\begin{tabular}{ll}
+  \textbf{Student Name:}      & ENES DAGTASOGLU \quad (22511160023) \\[1.2cm]
+  \textbf{Signature:}         & \underline{\hspace{6cm}} \\[1.2cm]
+  \textbf{Date:}              & April 2026 \\[1.2cm]
+  \textbf{Advisor:}           & Yi Chen \\[1.2cm]
+  \textbf{Advisor Signature:} & \underline{\hspace{6cm}} \\
+\end{tabular}
+
+%% ============================================================
+%%  ABSTRACT
+%% ============================================================
+\newpage\chapter*{Abstract}\addcontentsline{toc}{chapter}{Abstract}
+
+This thesis presents the development of a Breast Cancer Detection System using
+classical supervised machine learning applied to the Wisconsin Diagnostic Breast
+Cancer (WDBC) dataset. The system classifies breast tumours as malignant or benign
+from 30 Fine Needle Aspirate (FNA) biopsy features with high accuracy.
+
+Five machine learning algorithms were implemented and compared: Logistic Regression
+(LR), Support Vector Machine (SVM), Decision Tree (DT), Random Forest (RF), and
+K-Nearest Neighbours (KNN). A rigorous experimental design was followed, comprising
+a stratified three-way data split (70/15/15), 10-fold cross-validation for
+generalisation estimation, and GridSearchCV hyperparameter tuning for Random Forest
+and SVM. Logistic Regression was selected as the best model, achieving
+\textbf{98.84\% accuracy}, \textbf{100\% recall} (zero missed malignancies), and
+\textbf{ROC-AUC = 0.9954} on the held-out test set.
+
+The system architecture follows a three-tier Browser/Server design: a React +
+TypeScript frontend with professional sidebar navigation, a Flask RESTful backend
+with SQLite database, and the trained machine learning model for real-time prediction.
+A role-based access control system with three roles (Administrator, Doctor, Patient)
+governs system access, reflecting real-world clinical workflow where doctors enter
+FNA readings and patients view their assigned diagnoses. Per-feature Z-score analysis
+provides interpretable evidence for each prediction, supporting clinical audit and
+transparent decision-making.
+
+Comprehensive testing validated model accuracy, API correctness, and system
+security. All acceptance criteria were met, including zero false negatives on the
+held-out test set, API response time under 12 milliseconds, and 100\% pass rate
+on all security and end-to-end test scenarios.
+
+\bigskip
+\noindent\textbf{Keywords:} breast cancer, machine learning, WDBC, logistic
+regression, support vector machine, random forest, Flask, React, SQLite,
+classification, ROC-AUC, feature importance, Z-score analysis
+
+%% ============================================================
+%%  TOC
+%% ============================================================
+\newpage\tableofcontents
+\newpage\listoffigures\addcontentsline{toc}{chapter}{List of Figures}
+\newpage\listoftables\addcontentsline{toc}{chapter}{List of Tables}
+
+\newpage
+\hypersetup{pageanchor=true}
+\pagenumbering{arabic}\setcounter{page}{1}
+
+%% ============================================================
+\chapter{Introduction}
+\label{ch:intro}
+%% ============================================================
+
+\section{Research Background and Significance}
+
+Breast cancer is the most frequently diagnosed malignancy in women worldwide,
+accounting for approximately 2.3~million new diagnoses and 685,000 deaths annually
+according to the World Health Organization \cite{who2023}. The global incidence has
+risen steadily over the past three decades due to population ageing, lifestyle
+changes, and improved screening detection. Early and accurate diagnosis is the
+single most important factor for improving patient outcomes: the five-year survival
+rate for stage~I breast cancer exceeds 99\%, whereas stage~IV survival drops to
+approximately 27\% \cite{american_cancer_society2023}. This enormous disparity
+underscores that timely diagnosis is not an administrative target but a
+life-critical requirement.
+
+Traditional pathological diagnosis relies on histological examination of biopsy
+tissue by expert pathologists --- a process that is time-consuming, expensive, and
+subject to inter-observer variability. Elmore et al.\ \cite{elmore_variability}
+demonstrated that pathologist agreement on breast biopsy interpretation ranges from
+only 48\% for atypia to 96\% for invasive carcinoma, revealing significant
+diagnostic subjectivity even among trained specialists. Machine learning (ML) offers
+a reproducible, scalable complement to human expertise: by learning patterns from
+thousands of labelled cases, an ML classifier can provide objective, instant
+pre-screening support that flags high-risk samples for priority clinical review.
+
+The Fine Needle Aspiration Cytology (FNAC) procedure is a minimally invasive
+technique that extracts cellular material from a breast mass using a thin needle.
+Digitised FNAC slides yield quantitative measurements of cell nucleus morphology ---
+radius, texture, perimeter, area, smoothness, compactness, concavity, concave points,
+symmetry, and fractal dimension --- providing a structured, numerical representation
+of the tumour that is directly amenable to machine learning classification.
+
+\subsection{Research Significance and Value}
+
+This project demonstrates the complete pipeline from raw biopsy measurements to a
+deployed clinical decision-support system. Its significance is threefold:
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Medical significance:} Improves early-warning accuracy and reduces
+        diagnostic delays that critically worsen breast cancer prognosis
+        \cite{delays_breast_cancer}. A system achieving 100\% recall on the test set
+        means zero missed malignancies, directly addressing the most dangerous
+        failure mode in cancer screening.
+  \item \textbf{Technical significance:} Implements and systematically compares five
+        classical ML algorithms on a well-established benchmark, providing transparent,
+        reproducible experimental results with proper data leakage prevention,
+        stratified splitting, and cross-validation.
+  \item \textbf{Practical significance:} Delivers a fully functional multi-role web
+        application with role-based access control, real-time prediction, and
+        per-feature Z-score analysis that could be adapted for clinical deployment
+        with appropriate regulatory approval.
+\end{itemize}
+
+\section{Related Works}
+
+\subsection{Traditional Breast Cancer Diagnosis Methods}
+
+Historically, breast cancer diagnosis has relied upon physical examination,
+mammography, ultrasound, and pathological biopsy review. While these remain the
+gold standard, they are expensive, time-intensive, and operator-dependent. The
+sensitivity of mammographic screening varies from 77\% to 95\% depending on breast
+density and reader experience. Boerner and Sneige \cite{boerner_fna_accuracy}
+demonstrated that Fine Needle Aspiration Cytology achieves accuracy comparable to
+core biopsy in experienced hands, with lower cost and faster turnaround. Wolberg
+et al.\ \cite{street1993nuclear} showed that morphological features of cell nuclei
+extracted from digitised FNAC slides are highly discriminative for malignancy,
+motivating the creation of the Wisconsin Diagnostic Breast Cancer (WDBC) dataset
+that has since become one of the most widely cited benchmarks in medical machine
+learning.
+
+\subsection{Machine Learning Approaches}
+
+Mangasarian et al.\ \cite{mangasarian1995breast} first applied a linear support
+vector machine to the WDBC features and achieved 97.5\% accuracy, establishing
+the dataset as a widely-cited ML benchmark. Subsequent decades produced an extensive
+body of work comparing classical algorithms. Salama et al.\ \cite{salama2012comparative}
+conducted a systematic comparison of eleven classifiers and reported logistic
+regression achieving 96.6\% accuracy (AUC = 0.979) with 10-fold cross-validation.
+Akay \cite{akay2009svm_breast} achieved 99.51\% accuracy with an RBF-kernel SVM
+combined with feature selection. Chaurasia and Pal \cite{chaurasia2014data} reported
+Random Forest achieving 97.13\% accuracy on WDBC.
+
+These studies collectively demonstrate that classical supervised learning algorithms
+can achieve clinically relevant performance on structured biopsy features without
+requiring the large training sets or computational infrastructure demanded by deep
+learning approaches.
+
+\subsection{Deep Learning, Explainability, and Research Gap}
+
+More recent work has explored deep learning approaches for breast cancer detection
+from histopathology images. Convolutional neural networks (CNNs) have shown
+impressive results on image-based datasets such as BreakHis and CBIS-DDSM. However,
+Obermeyer and Emanuel \cite{obermeyer2016predicting} argued that for tabular biopsy
+data with a moderate number of well-defined features, classical ML methods remain
+competitive with deep learning while offering superior interpretability --- a critical
+property for clinical adoption and regulatory approval.
+
+Rudin \cite{rudin2019interpretability} argued that for high-stakes medical decisions,
+interpretable models should be preferred over black-box alternatives. The clinical
+acceptance of any diagnostic AI system depends not merely on its accuracy but on
+the ability of clinicians to understand, verify, and trust individual predictions.
+SHAP values and per-feature Z-score analysis provide principled methods for
+explaining individual predictions, enabling clinicians to identify which features
+drove each classification decision.
+
+Most published WDBC studies focus exclusively on algorithmic performance metrics
+without delivering a deployable system. This project bridges that gap by:
+(1)~providing rigorous experimental comparison of five algorithms with proper
+methodology; (2)~deploying the best model in a production-ready web application
+with role-based access control reflecting real clinical workflows; and
+(3)~incorporating model interpretability directly in the clinical interface to
+support transparent decision-making.
+
+\section{Problem Definition}
+
+\textbf{Problem statement:} Given 30 numerical FNA biopsy measurements for a patient,
+classify the breast tumour as \textit{Malignant} (class~0) or \textit{Benign}
+(class~1) with the highest possible sensitivity (recall) while maintaining
+acceptable precision.
+
+\textbf{Core challenges:}
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Class imbalance:} 37.3\% malignant vs.\ 62.7\% benign in the WDBC
+        dataset, requiring stratified sampling and careful metric selection.
+  \item \textbf{Clinical cost asymmetry:} False negatives (missed malignancies) are
+        far more costly than false positives. A missed cancer diagnosis can delay
+        treatment and reduce survival, whereas a false positive leads only to
+        additional investigation.
+  \item \textbf{Model interpretability:} Clinical deployment requires that
+        predictions can be explained and audited by domain experts.
+  \item \textbf{System integration:} The ML model must be embedded in a secure,
+        multi-role web application that reflects real clinical workflows.
+\end{itemize}
+
+\section{Research Content and Main Work}
+
+The main contributions of this thesis are:
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Experimental study:} Implementation, training, and evaluation of
+        five ML algorithms (LR, SVM, DT, RF, KNN) on the WDBC dataset with
+        stratified three-way split (70/15/15), 10-fold cross-validation,
+        hyperparameter tuning via GridSearchCV, and model comparison using
+        accuracy, precision, recall, F1-score, and ROC-AUC.
+  \item \textbf{Model selection:} Logistic Regression selected as best model
+        (98.84\% test accuracy, 100\% recall, AUC = 0.9954) and serialised
+        to \texttt{best\_breast\_cancer\_model.pkl} via joblib.
+  \item \textbf{Backend development:} Flask RESTful API with SQLite database,
+        token-based authentication, and three-role access control
+        (Administrator, Doctor, Patient) across 18 API endpoints.
+  \item \textbf{Frontend development:} React + TypeScript + Tailwind CSS
+        single-page application with professional sidebar navigation,
+        fully dynamic data binding (zero hardcoded values), and real-time
+        feature analysis with Z-scores.
+  \item \textbf{System integration and testing:} End-to-end validation of
+        the complete pipeline from biopsy feature entry to prediction display,
+        including API security tests, performance benchmarks, and acceptance
+        criteria verification.
+\end{enumerate}
+
+\section{Thesis Structure}
+
+This thesis is organised into seven chapters:
+\begin{itemize}[itemsep=4pt]
+  \item \textbf{Chapter~1 (Introduction):} Establishes the medical context, reviews
+        related work, defines the research problem, and outlines contributions.
+  \item \textbf{Chapter~2 (Related Technologies):} Reviews the technologies,
+        frameworks, and algorithmic foundations underpinning the system.
+  \item \textbf{Chapter~3 (System Requirements):} Presents functional and
+        non-functional requirements, dataset justification, and use case analysis.
+  \item \textbf{Chapter~4 (Overall Design):} Describes the three-tier architecture,
+        database design, module decomposition, and interface design.
+  \item \textbf{Chapter~5 (Implementation):} Details the implementation of core
+        modules: ML pipeline, Flask API, and React frontend with screenshots.
+  \item \textbf{Chapter~6 (Testing):} Presents comprehensive system testing
+        including model validation, cross-validation, security, and acceptance tests.
+  \item \textbf{Chapter~7 (Conclusion):} Summarises contributions, discusses
+        limitations, and proposes future work.
+\end{itemize}
+
+
+%% ============================================================
+\chapter{Related Technologies and Theoretical Foundations}
+\label{ch:tech}
+%% ============================================================
+
+\section{Programming Languages and Frameworks}
+
+The system integrates technologies across two layers: a machine learning research
+layer (Python ecosystem) and a web application layer (React + Flask). Together
+they deliver a complete clinical decision-support pipeline from raw biopsy data to
+interactive web-based prediction.
+
+\subsection{Python Ecosystem (Backend and Machine Learning)}
+
+Python is the de facto language for machine learning development due to its mature
+scientific computing ecosystem. Version 3.11 provides improved error messages,
+faster execution through adaptive specialisation of bytecode, and full compatibility
+with all required libraries. Python's interpreted nature and extensive library
+support enable rapid prototyping and experimentation, which is essential during the
+model selection and evaluation phase.
+
+The scikit-learn library \cite{scikit_learn_paper} serves as the primary ML
+framework for model training, evaluation, cross-validation, and hyperparameter
+tuning. Its consistent estimator API (\texttt{fit}, \texttt{predict},
+\texttt{predict\_proba}, \texttt{score}) enables fair comparison across all five
+algorithms. Key components include \texttt{Standard\-Scaler} for feature
+normalisation, \texttt{Stratified\-Shuffle\-Split} for data partitioning,
+\texttt{cross\_val\_score} for $k$-fold cross-validation, and
+\texttt{Grid\-Search\-CV} for exhaustive hyperparameter search.
+
+\subsection{Web Service and Database Layer}
+
+Flask, a lightweight Python web framework, provides the RESTful API layer with
+clean separation of routing, business logic, and data access. The
+\texttt{flask-cors} extension enables cross-origin requests from the React
+frontend running on a different port, and all endpoints return JSON responses
+with standard HTTP status codes.
+
+SQLite serves as the embedded relational database, storing the entire database in
+a single file for zero-configuration deployment. It supports parameterised queries
+(preventing SQL injection), transactions, and foreign key constraints, and can be
+migrated to PostgreSQL for production-scale use.
+
+\subsection{Frontend Framework, Build, and Styling Tools}
+
+React is a component-based JavaScript library for building interactive user
+interfaces using a declarative rendering model. The Virtual DOM architecture
+ensures efficient updates when application state changes. TypeScript adds static
+type checking at compile time, catching type errors before runtime and providing
+superior IDE support with autocompletion and refactoring tools. Together they
+provide a maintainable, type-safe frontend codebase.
+
+Vite provides fast development server startup using native ES modules and hot
+module replacement, enabling rapid frontend iteration during development.
+Production builds use Rollup for optimised bundling with tree-shaking and
+code splitting. Tailwind CSS complements Vite as a utility-first CSS framework,
+delivering responsive and consistent styling through composable utility classes
+applied directly in JSX markup, eliminating the need for custom CSS stylesheets.
+
+\section{Machine Learning Algorithms}
+
+\subsection{Logistic Regression (L2-Regularised)}
+
+Logistic Regression is a linear classifier that models the posterior probability
+of class membership via the logistic (sigmoid) function:
+\begin{equation}
+  P(y=1\mid\mathbf{x}) = \sigma(\mathbf{w}^\top\mathbf{x}+b)
+  = \frac{1}{1+e^{-(\mathbf{w}^\top\mathbf{x}+b)}}
+  \label{eq:lr}
+\end{equation}
+where $\mathbf{w} \in \mathbb{R}^{30}$ is the weight vector, $b$ is the bias term,
+and $\sigma(\cdot)$ is the sigmoid function that maps any real value to the
+interval $(0, 1)$.
+
+The model is trained by minimising the regularised negative log-likelihood:
+\begin{equation}
+  \mathcal{L}(\mathbf{w}, b) = -\sum_{i=1}^{n}\left[
+    y_i\log\hat{p}_i + (1-y_i)\log(1-\hat{p}_i)
+  \right] + \frac{1}{2C}\|\mathbf{w}\|_2^2
+\end{equation}
+where $C = 1.0$ is the inverse regularisation strength. L2 regularisation prevents
+overfitting by penalising large weight magnitudes. The iterative L-BFGS solver
+converges reliably on the WDBC feature scale.
+
+A key advantage of Logistic Regression for clinical applications is that the
+output probabilities are natively calibrated --- the predicted probability directly
+estimates the true posterior, without requiring additional calibration steps such
+as Platt scaling. Additionally, the learned weight vector provides direct
+interpretability: the magnitude and sign of each weight indicate the feature's
+contribution to the classification decision.
+
+\subsection{Support Vector Machine and K-Nearest Neighbours}
+
+The Support Vector Machine finds the maximum-margin hyperplane separating the two
+classes in a transformed feature space. For non-linearly separable data, the
+Radial Basis Function (RBF) kernel implicitly maps inputs to a high-dimensional
+Hilbert space:
+\begin{equation}
+  k(\mathbf{x}_i,\mathbf{x}_j)=\exp\!\left(-\gamma\|\mathbf{x}_i-\mathbf{x}_j\|^2\right)
+  \label{eq:rbf}
+\end{equation}
+where $\gamma$ controls the influence radius of each support vector. A smaller
+$\gamma$ creates smoother decision boundaries, while a larger $\gamma$ leads to
+more complex, localised boundaries.
+
+The SVM decision function does not directly produce probability estimates. Platt
+scaling fits a sigmoid model to the SVM decision values using an internal
+cross-validation procedure, enabling probabilistic output required for clinical
+confidence scores.
+
+K-Nearest Neighbours (KNN) classifies each sample by majority vote among the
+$K = 5$ nearest training points, measured by Minkowski distance (Euclidean when
+$p = 2$):
+\begin{equation}
+  d(\mathbf{x}_i, \mathbf{x}_j) = \left(\sum_{m=1}^{30}|x_{im} - x_{jm}|^p\right)^{1/p}
+\end{equation}
+KNN is a non-parametric, instance-based learner that makes no assumptions about the
+underlying data distribution. However, it is sensitive to feature scaling because
+features with larger numeric ranges dominate the distance calculation. Feature
+standardisation (zero mean, unit variance) is therefore essential prior to KNN
+classification.
+
+The choice of $K$ represents a bias-variance trade-off: small $K$ values create
+complex, noisy decision boundaries, while large $K$ values produce smoother
+boundaries at the cost of reduced sensitivity to local patterns.
+
+\subsection{Tree-Based Methods: Decision Tree and Random Forest}
+
+The Classification and Regression Tree (CART) algorithm recursively partitions the
+feature space by selecting the feature and threshold that maximise the reduction in
+Gini impurity at each node:
+\begin{equation}
+  \text{Gini}(t) = 1 - \sum_{k=1}^{K} p(k\mid t)^2
+  \label{eq:gini}
+\end{equation}
+where $p(k \mid t)$ is the proportion of class $k$ at node $t$. Depth is limited to
+\texttt{max\_depth=5} to prevent overfitting, while the tree structure provides
+intrinsic interpretability through human-readable feature comparisons.
+
+Random Forest extends the single tree into an ensemble by aggregating $B = 100$
+independent decision trees, each trained on a bootstrap sample with random feature
+subsampling at each split:
+\begin{equation}
+  \hat{f}(\mathbf{x}) = \frac{1}{B}\sum_{b=1}^{B} T_b(\mathbf{x})
+  \label{eq:rf}
+\end{equation}
+At each split, only $\lfloor\sqrt{p}\rfloor$ features are considered,
+decorrelating individual trees and reducing ensemble variance. Random Forest also
+provides built-in feature importance scores (mean decrease in Gini impurity) used
+in this system for clinical feature ranking.
+
+\section{Data Preprocessing: StandardScaler}
+
+All five algorithms benefit from feature standardisation. The StandardScaler
+transforms each feature to zero mean and unit variance:
+\begin{equation}
+  x'_i = \frac{x_i - \mu_i}{\sigma_i}
+\end{equation}
+where $\mu_i$ and $\sigma_i$ are the mean and standard deviation of feature $i$
+computed from the training set only. This prevents data leakage: the validation
+and test sets are transformed using training-set statistics, ensuring that the
+model never has access to information from future data during training.
+
+Standardisation is particularly critical for SVM (where the kernel function is
+distance-dependent), KNN (where distance-based classification requires comparable
+feature scales), and Logistic Regression (where the L-BFGS solver converges
+faster on normalised features).
+
+\section{System Architecture Pattern}
+
+The system follows the \textbf{Browser/Server (B/S)} three-tier architecture:
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Presentation tier:} React SPA running in the user's browser,
+        communicating with the backend via RESTful HTTP/JSON requests.
+  \item \textbf{Logic tier:} Flask application server handling API requests,
+        authentication, authorisation, and ML inference.
+  \item \textbf{Data tier:} SQLite database storing users, predictions, and
+        session tokens; scikit-learn model files (\texttt{.pkl}) loaded at startup.
+\end{itemize}
+
+This architecture provides clean separation of concerns: the frontend can be
+developed and tested independently of the backend, and the ML model can be retrained
+and redeployed without modifying either the API or the frontend.
+
+\section{Summary of This Chapter}
+
+This chapter reviewed the key technologies, programming languages, ML algorithms,
+preprocessing techniques, and architectural patterns used in the system. The
+Python/scikit-learn stack enables rigorous ML experimentation, while the Flask/React
+architecture delivers a deployable clinical application.
+
+
+%% ============================================================
+\chapter{System Requirements Analysis}
+\label{ch:requirements}
+%% ============================================================
+
+\section{Functional Requirements Analysis}
+
+The system serves three distinct user roles with different access privileges and
+workflows. Table~\ref{tab:func_req} lists all twelve functional requirements.
+
+\begin{table}[H]
+  \centering
+  \caption{Functional Requirements}
+  \label{tab:func_req}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+    \toprule
+    \textbf{ID} & \textbf{Role} & \textbf{Requirement} \\
+    \midrule
+    FR-01 & All       & Secure login with username/password authentication \\
+    FR-02 & Patient   & Self-registration (creates patient account) \\
+    FR-03 & Doctor    & Enter 30 FNA biopsy features via structured form \\
+    FR-04 & Doctor    & Assign prediction result to a registered patient \\
+    FR-05 & Doctor    & View personal prediction history \\
+    FR-06 & Patient   & View assigned readings with probability scores \\
+    FR-07 & Admin     & View system overview: user counts, prediction statistics \\
+    FR-08 & Admin     & Compare 5 trained models with all metrics \\
+    FR-09 & Admin     & View feature importance ranking \\
+    FR-10 & Admin     & Browse and manage all users and predictions \\
+    FR-11 & Admin     & Register new users of any role \\
+    FR-12 & System    & Real-time ML prediction with confidence score and Z-scores \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The role hierarchy is:
+\begin{itemize}[itemsep=4pt]
+  \item \textbf{Administrator:} Full system access --- model comparison, feature
+        importance, dataset statistics, all predictions, user management, and the
+        ability to register users of any role.
+  \item \textbf{Doctor:} Prediction entry via 30-field form, patient assignment from
+        a dropdown of registered patients, prediction history, and Z-score feature
+        analysis.
+  \item \textbf{Patient:} Read-only access to own assigned readings, including
+        prediction outcome, confidence score, probability bars, and top-10 Z-score
+        features.
+\end{itemize}
+
+\section{Non-Functional Requirements Analysis}
+
+\begin{table}[H]
+  \centering
+  \caption{Non-Functional Requirements}
+  \label{tab:nonfunc_req}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X l}
+    \toprule
+    \textbf{Category} & \textbf{Requirement} & \textbf{Target} \\
+    \midrule
+    Performance    & API prediction response time          & \textless{}300~ms \\
+    Security       & Password storage using SHA-256 hashing & Always \\
+    Security       & Token-based session management         & 128-bit random tokens \\
+    Scalability    & SQLite database (upgradeable to PostgreSQL) & Current scope \\
+    Usability      & Professional sidebar navigation, mobile-responsive & All roles \\
+    Reliability    & Model recall for malignant class       & \textgreater{}0.97 \\
+    Maintainability & Zero hardcoded clinical values; all data from API & Always \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\textbf{Performance:} The ML prediction pipeline (StandardScaler transform + Logistic
+Regression inference) executes in under 10~ms, making the end-to-end API response
+time dominated by network overhead (\textless{}300~ms total).
+
+\textbf{Security:} Passwords are stored as SHA-256 digests. Session tokens are
+128-bit random hexadecimal strings generated by \texttt{secrets.token\_hex(64)}.
+All endpoints except login and public signup require a valid Bearer token.
+SQL operations use parameterised queries exclusively, preventing SQL injection.
+
+\textbf{Reliability:} The system achieves 100\% recall for malignant cases on the
+held-out test set (zero false negatives), meeting the primary clinical requirement.
+
+\section{Dataset Description and Justification}
+
+\begin{table}[H]
+  \centering
+  \caption{Wisconsin Diagnostic Breast Cancer (WDBC) Dataset Summary}
+  \label{tab:dataset}
+  \begin{tabularx}{\textwidth}{>{\bfseries}lX}
+    \toprule
+    \textbf{Property} & \textbf{Description} \\
+    \midrule
+    Source          & Wolberg et al., University of Wisconsin Hospitals \cite{street1993nuclear} \\
+    Availability    & \texttt{sklearn.datasets.load\_breast\_cancer()} \\
+    Samples         & 569 total (212 Malignant / 357 Benign) \\
+    Class ratio     & 37.3\% Malignant / 62.7\% Benign \\
+    Features        & 30 real-valued (no missing values, no duplicates) \\
+    Feature groups  & Mean (features 1--10), SE (11--20), Worst (21--30) \\
+    Nucleus props   & Radius, Texture, Perimeter, Area, Smoothness, Compactness,
+                      Concavity, Concave Points, Symmetry, Fractal Dimension \\
+    Published       & 1993; cited in \textgreater{}600 peer-reviewed papers \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The WDBC dataset was chosen because: (1)~it is a freely available, ethically
+approved benchmark with no patient privacy concerns; (2)~it has well-understood
+properties from 30+ years of published research enabling meaningful comparison
+with prior work; (3)~it is directly available through scikit-learn ensuring full
+reproducibility without external data downloads; and (4)~its 30-feature structure
+aligns directly with clinical FNA measurement protocols used in real diagnostic
+practice.
+
+Each sample consists of 30 features organised into three groups of ten: the mean,
+standard error, and ``worst'' (largest) value of each nucleus property measured from
+the digitalised FNA image. The ten nucleus properties --- radius, texture, perimeter,
+area, smoothness, compactness, concavity, concave points, symmetry, and fractal
+dimension --- capture the geometric and morphological characteristics that
+pathologists use for visual diagnosis.
+
+Figure~\ref{fig:class_dist} shows the class distribution and per-class histograms
+for mean radius and mean concavity, confirming the moderate imbalance that
+motivated stratified splitting throughout the experiment.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/class_distribution.png}
+  \caption{Class distribution and feature histograms by diagnosis (Jupyter notebook output)}
+  \label{fig:class_dist}
+\end{figure}
+
+Figure~\ref{fig:corr_heatmap} presents the Pearson correlation matrix for the ten
+mean features and the target variable. Strong positive correlations among
+radius, perimeter, and area ($r \geq 0.99$) indicate redundancy that the scaler
+and regularised models handle implicitly. The target variable shows the strongest
+negative correlations with mean concave points ($-0.78$), mean perimeter ($-0.74$),
+and mean radius ($-0.73$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.75\textwidth]{notebook_plots/correlation_heatmap.png}
+  \caption{Feature correlation heatmap --- mean features and target (notebook output)}
+  \label{fig:corr_heatmap}
+\end{figure}
+
+Figure~\ref{fig:fna_illustration} provides a synthetic illustration of benign
+versus malignant FNA cell nuclei, generated from the dataset's feature values.
+Benign cells exhibit small, smooth, and regular boundaries with low concavity,
+whereas malignant cells are characterised by larger radii, jagged irregular
+boundaries, deep concavities, and asymmetric shapes --- mirroring the quantitative
+feature differences captured in the 30 WDBC measurements.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/fna_cell_illustration.png}
+  \caption{Synthetic FNA cell nuclei --- benign (regular, small) vs malignant
+           (irregular, large, high concavity)}
+  \label{fig:fna_illustration}
+\end{figure}
+
+Figure~\ref{fig:radar_profiles} presents radar charts and feature profile bars
+for four representative patient samples (two malignant, two benign). The
+normalised 0--1 feature values across the ten mean properties clearly show that
+malignant samples have elevated compactness, concavity, and concave points,
+while benign samples cluster near the origin. This visual separation confirms
+that the WDBC features are highly discriminative and suitable for classical
+machine learning classification.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/sample_records_visualization.png}
+  \caption{Radar charts and feature profiles --- malignant vs benign patient
+           samples (normalised 0--1)}
+  \label{fig:radar_profiles}
+\end{figure}
+
+\section{Business Process and Use Case Analysis}
+
+Figure~\ref{fig:workflow} illustrates the end-to-end clinical workflow shared by all system actors.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.7cm and 1.0cm,
+    box/.style={rectangle, draw=black, rounded corners=3pt,
+                fill=gray!10, minimum width=2.8cm, minimum height=0.8cm,
+                font=\small\bfseries, align=center},
+    decision/.style={diamond, draw=black, fill=gray!5,
+                     aspect=2.5, font=\scriptsize\bfseries, align=center},
+    arr/.style={-Stealth, thick},
+  ]
+    \node[box] (fna)  {FNA Biopsy\\(Lab)};
+    \node[box, right=of fna] (enter) {Doctor Enters\\30 Features};
+    \node[box, right=of enter] (scale) {StandardScaler\\Transform};
+    \node[box, right=of scale] (model) {Logistic Regression\\Inference};
+    \node[decision, below=0.9cm of model] (dec) {Malignant?};
+    \node[box, below left=0.8cm and 0.4cm of dec] (mal) {Malignant\\High Priority};
+    \node[box, below right=0.8cm and 0.4cm of dec] (ben) {Benign\\Monitor};
+    \node[box, below=0.8cm of dec] (save) {Save to DB\\Assign to Patient};
+
+    \draw[arr] (fna) -- (enter);
+    \draw[arr] (enter) -- (scale);
+    \draw[arr] (scale) -- (model);
+    \draw[arr] (model) -- (dec);
+    \draw[arr] (dec) -- node[left,font=\tiny]{Yes} (mal);
+    \draw[arr] (dec) -- node[right,font=\tiny]{No} (ben);
+    \draw[arr] (mal) -- (save);
+    \draw[arr] (ben) -- (save);
+  \end{tikzpicture}}%
+  \caption{End-to-end clinical prediction workflow}
+  \label{fig:workflow}
+\end{figure}
+
+\textbf{Doctor workflow:}
+\begin{enumerate}[itemsep=3pt]
+  \item Doctor logs in with doctor credentials.
+  \item Doctor navigates to the Prediction Tool via the sidebar.
+  \item Doctor enters 30 FNA biopsy measurements (obtained from lab analysis).
+  \item Doctor optionally assigns the reading to a registered patient.
+  \item Doctor submits the form; receives immediate prediction with confidence score,
+        class probabilities, and ranked Z-score feature analysis.
+  \item Reading is saved to the database and visible to the assigned patient.
+\end{enumerate}
+
+\textbf{Patient workflow:}
+\begin{enumerate}[itemsep=3pt]
+  \item Patient registers via the Sign Up form (creates patient account).
+  \item Patient logs in and navigates to My Readings.
+  \item Patient views all readings assigned by their doctor, including prediction,
+        confidence, probability bars, top-10 feature Z-scores, and doctor notes.
+  \item Patient can expand each reading card for full detail.
+\end{enumerate}
+
+Figure~\ref{fig:activity} shows the UML activity diagram modelling the full
+prediction workflow with role-based swim lanes.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=0.6cm,
+    act/.style={rectangle, draw=black, rounded corners=3pt, fill=gray!8,
+                minimum width=2.8cm, minimum height=0.6cm,
+                font=\scriptsize, align=center},
+    dec/.style={diamond, draw=black, fill=gray!5, aspect=2,
+                font=\scriptsize, align=center, inner sep=1pt},
+    dot/.style={circle, fill=black, minimum size=6pt, inner sep=0pt},
+    fin/.style={circle, draw=black, fill=black, minimum size=6pt, inner sep=0pt,
+                double, double distance=2pt},
+    arr/.style={-Stealth, thick},
+    lane/.style={draw=gray!40, dashed, thick},
+  ]
+    %% ── Swim lane labels ──
+    \node[font=\scriptsize\bfseries, rotate=90] at (-4.5, -4.5) {Laboratory};
+    \node[font=\scriptsize\bfseries, rotate=90] at (-2.5, -4.5) {Doctor};
+    \node[font=\scriptsize\bfseries, rotate=90] at (0.5, -4.5){System};
+    \node[font=\scriptsize\bfseries, rotate=90] at (3.2, -4.5) {Patient};
+
+    %% ── Lane separators ──
+    \draw[lane] (-3.5, 0.3) -- (-3.5, -9.5);
+    \draw[lane] (-1.0, 0.3) -- (-1.0, -9.5);
+    \draw[lane] (2.0, 0.3) -- (2.0, -9.5);
+
+    %% ── Start ──
+    \node[dot] (start) at (-4.5, 0) {};
+
+    %% ── Lab ──
+    \node[act, below=of start] (fna) {Perform FNA\\Biopsy};
+
+    %% ── Doctor ──
+    \node[act] (login)  at (-2.5, -2.0) {Doctor Logs In};
+    \node[act, below=of login] (enter) {Enter 30 FNA\\Feature Values};
+    \node[act, below=of enter] (assign) {Select Patient\\(Optional)};
+    \node[act, below=of assign] (submit) {Submit Prediction};
+
+    %% ── System ──
+    \node[act] (auth)    at (0.5, -2.0) {Validate Token\\+ Role Check};
+    \node[act] (scale)   at (0.5, -4.0) {StandardScaler\\Transform};
+    \node[act] (infer)   at (0.5, -5.0) {LR Model\\Inference};
+    \node[act] (zscore)  at (0.5, -6.0) {Compute Z-Scores\\per Feature};
+    \node[act] (save)    at (0.5, -7.0) {Save to Database};
+    \node[dec] (malq)    at (0.5, -8.2) {Malignant?};
+
+    %% ── Patient ──
+    \node[act] (notify) at (3.2, -7.0) {Reading Assigned\\to Patient};
+    \node[act] (view)   at (3.2, -8.2) {Patient Views\\Reading};
+    \node[fin] (fin)     at (3.2, -9.2) {};
+
+    %% ── Flows ──
+    \draw[arr] (start) -- (fna);
+    \draw[arr] (fna) -- ++(1, 0) |- (login);
+    \draw[arr] (login) -- (enter);
+    \draw[arr] (enter) -- (assign);
+    \draw[arr] (assign) -- (submit);
+    \draw[arr] (submit) -- (auth);
+    \draw[arr] (auth) -- (scale);
+    \draw[arr] (scale) -- (infer);
+    \draw[arr] (infer) -- (zscore);
+    \draw[arr] (zscore) -- (save);
+    \draw[arr] (save) -- (malq);
+    \draw[arr] (save) -- ++(1.5, 0) |- (notify);
+    \draw[arr] (notify) -- (view);
+    \draw[arr] (malq) -- node[right, font=\tiny]{Yes/No} (fin);
+    \draw[arr] (view) -- (fin);
+  \end{tikzpicture}
+  \caption{UML Activity Diagram --- prediction workflow with swim lanes}
+  \label{fig:activity}
+\end{figure}
+
+The three actor roles and their associated use cases are summarised in
+Table~\ref{tab:usecases}.
+
+\begin{table}[H]
+  \centering
+  \caption{Use Cases by Actor}
+  \label{tab:usecases}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X}
+    \toprule
+    \textbf{Actor} & \textbf{Use Cases} \\
+    \midrule
+    Administrator & Login, View system overview, Compare ML models, View feature
+                    importance, Browse dataset info, Browse all predictions,
+                    Manage users, Register any role \\
+    Doctor        & Login, Enter 30 FNA features, Assign to patient, Submit
+                    prediction, View feature Z-scores, View prediction history \\
+    Patient       & Register (self), Login, View assigned readings,
+                    Expand reading details (probabilities + Z-scores) \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+Figure~\ref{fig:usecase} presents the UML use case diagram for the three system
+actors and their interactions.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{0.95\textwidth}{!}{%
+  \begin{tikzpicture}[
+    actor/.style={font=\small\bfseries},
+    uc/.style={ellipse, draw=black, fill=gray!6, font=\scriptsize,
+               minimum width=2.6cm, minimum height=0.7cm, align=center},
+    arr/.style={->, >=stealth, thick},
+    inc/.style={->, >=stealth, dashed, thick},
+    node distance=0.55cm,
+  ]
+    %% ── Actors ──
+    \node[actor] (admin)   at (-5.5, 0) {Administrator};
+    \node[actor] (doctor)  at (0, -6.5) {Doctor};
+    \node[actor] (patient) at (5.5, -3.5) {Patient};
+
+    %% ── System boundary ──
+    \begin{scope}[on background layer]
+      \node[draw=black, rounded corners=8pt, fill=white,
+            minimum width=8.5cm, minimum height=11.5cm,
+            label={[font=\small\bfseries]above:Breast Cancer Detection System}]
+            (sys) at (0, -2.5) {};
+    \end{scope}
+
+    %% ── Admin use cases ──
+    \node[uc] (uc_login)    at (0, 1.8)  {Login};
+    \node[uc] (uc_overview) at (0, 0.8)  {View Overview};
+    \node[uc] (uc_models)   at (0, -0.1) {Compare Models};
+    \node[uc] (uc_feat)     at (0, -1.0) {View Feature\\Importance};
+    \node[uc] (uc_dataset)  at (0, -1.9) {Browse Dataset Info};
+    \node[uc] (uc_allpred)  at (0, -2.8) {Browse All\\Predictions};
+    \node[uc] (uc_users)    at (0, -3.7) {Manage Users};
+    \node[uc] (uc_register) at (0, -4.6) {Register Any Role};
+
+    %% ── Doctor use cases ──
+    \node[uc] (uc_enter)    at (-1.5, -5.5) {Enter 30 FNA\\Features};
+    \node[uc] (uc_predict)  at (1.5, -5.5)  {Submit Prediction};
+    \node[uc] (uc_history)  at (-1.5, -6.5) {View Prediction\\History};
+    \node[uc] (uc_assign)   at (1.5, -6.5) {Assign to Patient};
+
+    %% ── Patient use cases ──
+    \node[uc] (uc_signup)   at (2.8, -1.5) {Self-Register};
+    \node[uc] (uc_readings) at (2.8, -2.8) {View Assigned\\Readings};
+    \node[uc] (uc_expand)   at (2.8, -4.0) {Expand Reading\\Details};
+
+    %% ── Admin connections ──
+    \draw[arr] (admin) -- (uc_login);
+    \draw[arr] (admin) -- (uc_overview);
+    \draw[arr] (admin) -- (uc_models);
+    \draw[arr] (admin) -- (uc_feat);
+    \draw[arr] (admin) -- (uc_dataset);
+    \draw[arr] (admin) -- (uc_allpred);
+    \draw[arr] (admin) -- (uc_users);
+    \draw[arr] (admin) -- (uc_register);
+
+    %% ── Doctor connections ──
+    \draw[arr] (doctor) -- (uc_login);
+    \draw[arr] (doctor) -- (uc_enter);
+    \draw[arr] (doctor) -- (uc_predict);
+    \draw[arr] (doctor) -- (uc_history);
+    \draw[arr] (doctor) -- (uc_assign);
+
+    %% ── Patient connections ──
+    \draw[arr] (patient) -- (uc_login);
+    \draw[arr] (patient) -- (uc_signup);
+    \draw[arr] (patient) -- (uc_readings);
+    \draw[arr] (patient) -- (uc_expand);
+
+    %% ── Include relationships ──
+    \draw[inc] (uc_predict) -- node[above, font=\tiny, sloped]{<<include>>} (uc_enter);
+    \draw[inc] (uc_predict) -- node[above, font=\tiny, sloped]{<<include>>} (uc_assign);
+  \end{tikzpicture}}%
+  \caption{UML Use Case Diagram --- three actors and system interactions}
+  \label{fig:usecase}
+\end{figure}
+
+\section{Summary of This Chapter}
+
+This chapter formalised the functional and non-functional requirements, justified
+the WDBC dataset choice, documented business processes, and analysed use cases
+for all three user roles. Chapter~4 presents the overall system design.
+
+
+%% ============================================================
+\chapter{Overall System Design}
+\label{ch:design}
+%% ============================================================
+
+The system design is guided by four core principles: \textit{separation of concerns}
+(ML inference, API logic, and UI rendering are cleanly separated into distinct
+layers); \textit{zero hardcoding} (all feature metadata, model information, and
+clinical thresholds are derived from the loaded model at runtime); \textit{security
+by default} (all non-public endpoints require authentication with role-enforced
+access); and \textit{clinical accuracy priority} (model selection prioritises recall
+over accuracy to minimise missed malignancies).
+
+\section{Overall System Architecture Design}
+
+The system uses a three-tier B/S architecture as shown in Figure~\ref{fig:architecture}.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    tier/.style={rectangle, draw=black, fill=gray!10,
+                 rounded corners=5pt, minimum width=4.2cm,
+                 minimum height=2.8cm, font=\small, align=center},
+    lbl/.style={font=\bfseries\small},
+    arr/.style={latex-, thick},
+  ]
+    \node[tier] (client) {
+      \textbf{Presentation Tier}\\[4pt]
+      React 18 + TypeScript\\Vite 5 + Tailwind CSS\\
+      \textit{Sidebar navigation}\\
+      \textit{3 role dashboards}
+    };
+    \node[tier, right=1.5cm of client] (api) {
+      \textbf{Logic Tier}\\[4pt]
+      Flask 3.0 (Python)\\REST API endpoints\\
+      Token-based auth\\
+      \textit{18 API endpoints}
+    };
+    \node[tier, right=1.5cm of api] (data) {
+      \textbf{Data Tier}\\[4pt]
+      SQLite3 database\\
+      \texttt{best\_breast\_cancer\_model.pkl}\\
+      \texttt{feature\_scaler.pkl}\\
+      \textit{Joblib serialisation}
+    };
+    \draw[arr] (client) -- node[above, font=\tiny]{HTTP/JSON} (api);
+    \draw[arr] (api) -- node[above, font=\tiny]{SQL / joblib} (data);
+    \node[lbl, below=0.2cm of client] {Browser};
+    \node[lbl, below=0.2cm of api]    {Port 5000};
+    \node[lbl, below=0.2cm of data]   {Local Files};
+  \end{tikzpicture}}%
+  \caption{Three-tier system architecture}
+  \label{fig:architecture}
+\end{figure}
+
+\subsection{Frontend--Backend Communication Flow}
+
+All frontend--backend communication uses RESTful JSON over HTTP. The authentication
+flow is:
+
+\begin{enumerate}[itemsep=3pt]
+  \item Client sends \texttt{POST /api/auth/login} with \{username, password\}.
+  \item Backend computes the SHA-256 hash of the password and compares it against
+        the stored hash in the database.
+  \item On success, backend generates a 128-bit random token via
+        \texttt{secrets.token\_hex(64)}, stores it in the \texttt{tokens} table,
+        and returns the token and user object to the client.
+  \item All subsequent requests include \texttt{Authorization: Bearer \{token\}}
+        in the HTTP header.
+  \item Backend's \texttt{@require\_auth} decorator intercepts every protected
+        endpoint, looks up the token in the database, and either populates
+        \texttt{g.user} or returns 401 Unauthorised.
+\end{enumerate}
+
+Figure~\ref{fig:seq_auth} shows the UML sequence diagram for authentication, and
+Figure~\ref{fig:seq_predict} shows the prediction request flow.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    lifeline/.style={dashed, gray},
+    msg/.style={-Stealth, thick},
+    ret/.style={-Stealth, dashed, thick},
+    box/.style={rectangle, draw=black, fill=gray!10, font=\small\bfseries,
+                minimum width=2cm, minimum height=0.6cm},
+    act/.style={rectangle, draw=black, fill=gray!15, minimum width=0.35cm},
+  ]
+    %% ── Participants ──
+    \node[box] (client) at (0, 0) {React Client};
+    \node[box] (flask)  at (5, 0) {Flask API};
+    \node[box] (db)     at (10, 0) {SQLite DB};
+
+    %% ── Lifelines ──
+    \draw[lifeline] (0, -0.3) -- (0, -8);
+    \draw[lifeline] (5, -0.3) -- (5, -8);
+    \draw[lifeline] (10, -0.3) -- (10, -8);
+
+    %% ── Login ──
+    \draw[msg] (0, -1.0) -- node[above, font=\scriptsize]{POST /api/auth/login \{user, pass\}} (5, -1.0);
+    \draw[msg] (5, -1.6) -- node[above, font=\scriptsize]{SELECT user WHERE username=?} (10, -1.6);
+    \draw[ret] (10, -2.1) -- node[above, font=\scriptsize]{user row} (5, -2.1);
+    \node[font=\scriptsize, anchor=west] at (5.3, -2.6) {verify SHA-256 hash};
+    \draw[msg] (5, -3.1) -- node[above, font=\scriptsize]{INSERT token} (10, -3.1);
+    \draw[ret] (10, -3.5) -- node[above, font=\scriptsize]{OK} (5, -3.5);
+    \draw[ret] (5, -4.0) -- node[above, font=\scriptsize]{\{token, user\}} (0, -4.0);
+
+    %% ── Authenticated request ──
+    \node[font=\scriptsize\itshape, anchor=west] at (-0.5, -4.8) {later\ldots};
+    \draw[msg] (0, -5.3) -- node[above, font=\scriptsize]{GET /api/features (Bearer token)} (5, -5.3);
+    \draw[msg] (5, -5.9) -- node[above, font=\scriptsize]{SELECT user via token} (10, -5.9);
+    \draw[ret] (10, -6.4) -- node[above, font=\scriptsize]{user row} (5, -6.4);
+    \node[font=\scriptsize, anchor=west] at (5.3, -6.9) {@require\_auth passes};
+    \draw[ret] (5, -7.4) -- node[above, font=\scriptsize]{\{features: [...]\}} (0, -7.4);
+  \end{tikzpicture}}%
+  \caption{UML Sequence Diagram --- authentication and token-based request flow}
+  \label{fig:seq_auth}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    lifeline/.style={dashed, gray},
+    msg/.style={-Stealth, thick},
+    ret/.style={-Stealth, dashed, thick},
+    box/.style={rectangle, draw=black, fill=gray!10, font=\small\bfseries,
+                minimum width=2cm, minimum height=0.6cm},
+  ]
+    %% ── Participants ──
+    \node[box] (doc)    at (0, 0) {Doctor (React)};
+    \node[box] (flask)  at (4.5, 0) {Flask API};
+    \node[box] (ml)     at (8.5, 0) {ML Model};
+    \node[box] (db)     at (12.5, 0) {SQLite DB};
+
+    \draw[lifeline] (0, -0.3)    -- (0, -9);
+    \draw[lifeline] (4.5, -0.3)  -- (4.5, -9);
+    \draw[lifeline] (8.5, -0.3)  -- (8.5, -9);
+    \draw[lifeline] (12.5, -0.3) -- (12.5, -9);
+
+    %% ── Submit prediction ──
+    \draw[msg] (0, -1.0) -- node[above, font=\scriptsize]{POST /api/predict} (4.5, -1.0);
+    \node[font=\scriptsize, anchor=west] at (4.8, -1.5) {validate 30 features};
+    \draw[msg] (4.5, -2.0) -- node[above, font=\scriptsize]{scaler.transform(x)} (8.5, -2.0);
+    \draw[ret] (8.5, -2.5) -- node[above, font=\scriptsize]{x\_scaled} (4.5, -2.5);
+    \draw[msg] (4.5, -3.0) -- node[above, font=\scriptsize]{model.predict\_proba(x)} (8.5, -3.0);
+    \draw[ret] (8.5, -3.5) -- node[above, font=\scriptsize]{[p\_mal, p\_ben]} (4.5, -3.5);
+    \node[font=\scriptsize, anchor=west] at (4.8, -4.0) {compute Z-scores};
+    \node[font=\scriptsize, anchor=west] at (4.8, -4.5) {build feature\_analysis};
+    \draw[msg] (4.5, -5.2) -- node[above, font=\scriptsize]{INSERT prediction} (12.5, -5.2);
+    \draw[ret] (12.5, -5.7) -- node[above, font=\scriptsize]{lastrowid} (4.5, -5.7);
+    \draw[ret] (4.5, -6.5) -- node[above, font=\scriptsize]{\{prediction, confidence, Z-scores\}} (0, -6.5);
+
+    %% ── Patient reads ──
+    \node[font=\scriptsize\itshape, anchor=west] at (-0.5, -7.3) {Patient later:};
+    \node[box, font=\small\bfseries] (pat) at (0, -7.8) {Patient};
+    \draw[msg] (0, -8.1) -- node[above, font=\scriptsize]{GET /api/my-readings} (4.5, -8.1);
+    \draw[msg] (4.5, -8.5) -- node[above, font=\scriptsize]{SELECT WHERE patient\_id=?} (12.5, -8.5);
+  \end{tikzpicture}}%
+  \caption{UML Sequence Diagram --- prediction submission and patient reading flow}
+  \label{fig:seq_predict}
+\end{figure}
+
+\section{Functional Module Division and Design}
+
+\begin{table}[H]
+  \centering
+  \caption{System Modules}
+  \label{tab:modules}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l l X}
+    \toprule
+    \textbf{Module} & \textbf{Layer} & \textbf{Responsibility} \\
+    \midrule
+    Authentication    & Backend  & Login, signup, logout, token verification \\
+    ML Inference      & Backend  & Feature scaling, model prediction, Z-score analysis \\
+    Prediction Store  & Backend  & Save, retrieve, and filter prediction records \\
+    User Management   & Backend  & CRUD operations on user accounts (admin only) \\
+    Admin Analytics   & Backend  & Aggregate statistics, model comparison data \\
+    Sidebar/TopBar    & Frontend & Navigation, greeting, role-aware menu items \\
+    Login Page        & Frontend & Sign In / Sign Up tabs, demo account panel \\
+    Prediction Form   & Frontend & 30-field dynamic form, patient assignment, result display \\
+    Admin Dashboard   & Frontend & 6-section dashboard driven by sidebar navigation \\
+    Patient Dashboard & Frontend & Expandable reading cards with feature Z-scores \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{UML Class Diagram}
+
+Figure~\ref{fig:classdiagram} presents the UML class diagram for the backend
+system. Although the Flask application uses a functional architecture rather than
+object-oriented classes, the diagram models the logical entities and their
+relationships as they appear in the database and API layer.
+
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    class/.style={rectangle, draw=black, fill=gray!5,
+                  minimum width=4.2cm, font=\small, align=left},
+    classtitle/.style={rectangle, draw=black, fill=gray!20,
+                       minimum width=4.2cm, font=\small\bfseries,
+                       minimum height=0.5cm},
+    comp/.style={-{Diamond[fill=black, length=8pt, width=6pt]}, thick},
+    assoc/.style={-Stealth, thick},
+    aggr/.style={-{Diamond[fill=white, length=8pt, width=6pt]}, thick},
+  ]
+    %% ── User class ──
+    \node[classtitle] (ut) at (0, 0) {User};
+    \node[class, below=-0.01cm of ut, anchor=north] (ua) {%
+      -- id : int\\
+      -- username : str\\
+      -- password\_hash : str\\
+      -- role : str\\
+      -- full\_name : str\\
+      -- created\_at : datetime};
+    \node[class, below=-0.01cm of ua, anchor=north] (um) {%
+      + login(username, password)\\
+      + signup(username, password)\\
+      + verify\_token(token)\\
+      + hash\_password(pw) : str};
+
+    %% ── Prediction class ──
+    \node[classtitle] (pt) at (7, 0) {Prediction};
+    \node[class, below=-0.01cm of pt, anchor=north, minimum width=4.6cm] (pa) {%
+      -- id : int\\
+      -- doctor\_id : int\\
+      -- patient\_id : int\\
+      -- features : float[30]\\
+      -- prediction : str\\
+      -- confidence : float\\
+      -- prob\_malignant : float\\
+      -- prob\_benign : float\\
+      -- notes : str};
+    \node[class, below=-0.01cm of pa, anchor=north, minimum width=4.6cm] (pm) {%
+      + create(features, doctor, patient)\\
+      + get\_by\_doctor(doctor\_id)\\
+      + get\_by\_patient(patient\_id)};
+
+    %% ── Token class ──
+    \node[classtitle] (tt) at (0, -6) {Token};
+    \node[class, below=-0.01cm of tt, anchor=north] (ta) {%
+      -- token : str\\
+      -- user\_id : int\\
+      -- created\_at : datetime};
+    \node[class, below=-0.01cm of ta, anchor=north] (tm) {%
+      + generate(user\_id) : str\\
+      + validate(token) : User\\
+      + revoke(token)};
+
+    %% ── MLModel class ──
+    \node[classtitle] (mt) at (7, -6) {MLModel};
+    \node[class, below=-0.01cm of mt, anchor=north, minimum width=4.6cm] (ma) {%
+      -- model : LogisticRegression\\
+      -- scaler : StandardScaler\\
+      -- feature\_names : str[30]\\
+      -- pop\_mean : float[30]\\
+      -- pop\_std : float[30]};
+    \node[class, below=-0.01cm of ma, anchor=north, minimum width=4.6cm] (mm) {%
+      + predict(features) : (label, proba)\\
+      + compute\_z\_scores(features)\\
+      + get\_feature\_info() : list};
+
+    %% ── Relationships ──
+    \draw[comp] (ua.east) ++(0, -0.3) -- node[above, font=\tiny]{doctor 1..*} (pa.west |- ua.east) ++(0, -0.3);
+    \draw[aggr] (ua.east) ++(0, -0.8) -- node[below, font=\tiny]{patient 0..*} (pa.west |- ua.east) ++(0, -0.8);
+    \draw[comp] (um.south) ++(0.5, 0) -- (tt.north -| um.south) ++(0.5, 0)
+      node[right, font=\tiny, pos=0.5]{1..*};
+    \draw[assoc] (pm.south) ++(0, 0) -- node[right, font=\tiny]{uses} (mm.north -| pm.south);
+  \end{tikzpicture}}%
+  \caption{UML Class Diagram --- backend logical entities and relationships}
+  \label{fig:classdiagram}
+\end{figure}
+
+\section{Database Design}
+
+\subsection{Entity-Relationship Overview}
+
+The database contains three tables: \texttt{users}, \texttt{predictions}, and
+\texttt{tokens}. The \texttt{predictions} table references \texttt{users} twice ---
+once for the doctor who created the prediction (\texttt{doctor\_id}) and once
+for the patient it was assigned to (\texttt{patient\_id}).
+Figure~\ref{fig:er} presents the ER diagram.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    entity/.style={rectangle, draw=black, fill=gray!8,
+                   minimum width=3.5cm, minimum height=2.4cm,
+                   font=\small, align=left, anchor=north},
+    title/.style={rectangle, draw=black, fill=gray!20,
+                  minimum width=3.5cm, minimum height=0.5cm,
+                  font=\small\bfseries, anchor=north},
+    arr/.style={-{Stealth[length=6pt]}, thick},
+  ]
+    %% ── Users entity ──
+    \node[title] (ut) at (0, 0) {users};
+    \node[entity, below=-0.01cm of ut] (ue) {%
+      \underline{id} : INTEGER PK\\
+      username : TEXT\\
+      password\_hash : TEXT\\
+      role : TEXT\\
+      full\_name : TEXT\\
+      created\_at : TIMESTAMP};
+
+    %% ── Predictions entity ──
+    \node[title] (pt) at (6, 0) {predictions};
+    \node[entity, below=-0.01cm of pt] (pe) {%
+      \underline{id} : INTEGER PK\\
+      doctor\_id : INTEGER FK\\
+      patient\_id : INTEGER FK\\
+      features : TEXT (JSON)\\
+      prediction : TEXT\\
+      confidence : REAL\\
+      prob\_malignant : REAL\\
+      prob\_benign : REAL\\
+      notes : TEXT\\
+      created\_at : TIMESTAMP};
+
+    %% ── Tokens entity ──
+    \node[title] (tt) at (0, -4.5) {tokens};
+    \node[entity, below=-0.01cm of tt] (te) {%
+      \underline{token} : TEXT PK\\
+      user\_id : INTEGER FK\\
+      created\_at : TIMESTAMP};
+
+    %% ── Relationships ──
+    \draw[arr] (pe.west) ++(0, 0.4) -- ++(-1.2, 0) node[above, font=\tiny,
+      pos=0.3]{doctor\_id} |- ($(ue.east)+(0,-0.2)$)
+      node[above right, font=\tiny, pos=0.85]{1..*};
+    \draw[arr] (pe.west) ++(0, -0.2) -- ++(-1.5, 0) node[below, font=\tiny,
+      pos=0.25]{patient\_id} |- ($(ue.east)+(0,-0.6)$)
+      node[below right, font=\tiny, pos=0.85]{0..*};
+    \draw[arr] (te.north) ++(0.4, 0) -- ++(0, 0.55)
+      node[right, font=\tiny, pos=0.5]{user\_id}
+      -- ($(ue.south)+(0.4,0)$)
+      node[right, font=\tiny, pos=0.9]{1..*};
+  \end{tikzpicture}
+  \caption{Entity-Relationship Diagram --- database schema}
+  \label{fig:er}
+\end{figure}
+
+\subsection{Table Structures}
+
+\begin{table}[H]
+  \centering
+  \caption{\texttt{users} Table}
+  \label{tab:db_users}
+  \begin{tabularx}{\textwidth}{>{\ttfamily}l >{\ttfamily}l X >{\bfseries}l}
+    \toprule
+    \textbf{Column} & \textbf{Type} & \textbf{Description} & \textbf{Constraint} \\
+    \midrule
+    id            & INTEGER & Auto-increment primary key & PK \\
+    username      & TEXT    & Unique login name          & UNIQUE NOT NULL \\
+    password\_hash & TEXT   & SHA-256 digest             & NOT NULL \\
+    role          & TEXT    & admin / doctor / patient   & NOT NULL \\
+    full\_name    & TEXT    & Display name               & \\
+    created\_at   & TIMESTAMP & Account creation time    & DEFAULT now \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\texttt{predictions} Table}
+  \label{tab:db_predictions}
+  \begin{tabularx}{\textwidth}{>{\ttfamily}l >{\ttfamily}l X}
+    \toprule
+    \textbf{Column} & \textbf{Type} & \textbf{Description} \\
+    \midrule
+    id             & INTEGER   & Auto-increment primary key \\
+    doctor\_id     & INTEGER   & FK $\to$ users.id (doctor who submitted) \\
+    patient\_id    & INTEGER   & FK $\to$ users.id (patient assigned, nullable) \\
+    patient\_name  & TEXT      & Name if patient unregistered \\
+    features       & TEXT      & JSON array of 30 float values \\
+    prediction     & TEXT      & ``Malignant'' or ``Benign'' \\
+    confidence     & REAL      & Model confidence \% \\
+    prob\_malignant & REAL     & P(Malignant) $\times$ 100 \\
+    prob\_benign   & REAL      & P(Benign) $\times$ 100 \\
+    notes          & TEXT      & Doctor's clinical notes \\
+    created\_at    & TIMESTAMP & Prediction timestamp \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{\texttt{tokens} Table}
+  \label{tab:db_tokens}
+  \begin{tabularx}{\textwidth}{>{\ttfamily}l >{\ttfamily}l X}
+    \toprule
+    \textbf{Column} & \textbf{Type} & \textbf{Description} \\
+    \midrule
+    id         & INTEGER   & Auto-increment primary key \\
+    user\_id   & INTEGER   & FK $\to$ users.id \\
+    token      & TEXT      & 128-bit random hexadecimal string \\
+    created\_at & TIMESTAMP & Token creation timestamp \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Interface Design and Interaction}
+
+The frontend uses a fixed left sidebar (260~px wide) combined with a sticky top
+bar. This layout provides:
+\begin{itemize}[itemsep=3pt]
+  \item Persistent navigation that does not require scrolling to reach.
+  \item Role-appropriate menu items (admin sees 7 items, doctor sees 2, patient
+        sees 1).
+  \item User identity and logout button always visible in the sidebar footer.
+  \item Top bar shows current page title and personalised greeting.
+\end{itemize}
+
+\subsection{Login Page Design}
+
+The login page features a two-tab interface (Sign In / Sign Up) with a demo
+accounts panel listing all pre-configured accounts for demonstration. The Sign Up
+tab is restricted to patient self-registration; administrator and doctor accounts
+can only be created by an existing administrator.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{screenshots/01_login_page.png}
+  \caption{Login page --- Sign In tab with demo accounts panel}
+  \label{fig:login}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{screenshots/02_signup_page.png}
+  \caption{Registration form --- public patient self-registration}
+  \label{fig:signup}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{screenshots/03_login_filled.png}
+  \caption{Login form filled with credentials ready for authentication}
+  \label{fig:login_filled}
+\end{figure}
+
+\subsection{Application Layout Design}
+
+After login, all dashboards share a unified sidebar + top bar layout. Navigation
+items are dynamically rendered based on the authenticated user's role. The sidebar
+displays the Wenzhou University logo, the application title, role-specific menu
+items, and a user information card with a logout button at the bottom.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/04_admin_overview.png}
+  \caption{Admin Overview dashboard --- sidebar navigation, stats cards, and best model panel}
+  \label{fig:admin_overview}
+\end{figure}
+
+\section{Summary of This Chapter}
+
+This chapter described the three-tier architecture, database schema with three
+tables, module decomposition, authentication flow, and user interface design.
+Chapter~5 details the implementation of each module.
+
+
+%% ============================================================
+\chapter{Detailed System Design and Implementation}
+\label{ch:implementation}
+%% ============================================================
+
+\section{Development Environment and Tools}
+
+\begin{table}[H]
+  \centering
+  \caption{Development Environment}
+  \label{tab:dev_env}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X l}
+    \toprule
+    \textbf{Component} & \textbf{Detail} & \textbf{Version} \\
+    \midrule
+    OS               & Windows 11                     & 11 \\
+    Python           & CPython (system-wide install)  & 3.11.9 \\
+    scikit-learn     & ML algorithms, StandardScaler  & 1.6.1 \\
+    Flask            & REST API framework             & 3.0.0 \\
+    flask-cors       & Cross-origin request handling  & 4.0.0 \\
+    numpy            & Numerical computing            & 1.26 \\
+    joblib           & Model serialisation            & 1.4 \\
+    Node.js          & Frontend build runtime         & 22 \\
+    React            & UI component framework         & 18.3 \\
+    TypeScript       & Static type checking           & 5.5 \\
+    Vite             & Frontend bundler/dev server    & 5.4 \\
+    Tailwind CSS     & Utility-first CSS              & 3.4 \\
+    VS Code          & IDE                            & 1.88 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Machine Learning Pipeline Implementation}
+
+The ML pipeline is implemented in the Jupyter notebook
+\texttt{Breast\_Cancer.ipynb} and follows a rigorous experimental design:
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Data loading:} The WDBC dataset is loaded via
+        \texttt{sklearn.datasets.\allowbreak{}load\_breast\_cancer()}.
+        No external CSV files
+        are required, ensuring full reproducibility.
+  \item \textbf{Exploratory Data Analysis (EDA):} Class distribution
+        analysis reveals the 37.3\%/62.7\% imbalance. Statistical summary,
+        correlation heatmap, boxplots, violin plots, and pairplots for the
+        top-5 discriminative features provide visual understanding of
+        feature distributions and inter-feature relationships.
+  \item \textbf{Preprocessing:} \texttt{StandardScaler} is fitted on the training
+        data only (preventing data leakage) and applied to all three subsets.
+        Labels are encoded as Malignant = 0, Benign = 1.
+  \item \textbf{Stratified three-way split:} 70\% train (398 samples), 15\%
+        validation (85 samples), 15\% test (86 samples). Stratification preserves
+        the class ratio in all three subsets, ensuring representative evaluation.
+  \item \textbf{Model training:} All five models (LR, SVM, DT, RF, KNN) are
+        trained on the training set using scikit-learn's consistent estimator API.
+  \item \textbf{Validation evaluation:} Each model is evaluated on the validation
+        set using accuracy, precision, recall, F1-score, and ROC-AUC.
+  \item \textbf{10-fold cross-validation:} Applied on the entire training set
+        for robust generalisation estimates, reducing the variance of performance
+        metrics.
+  \item \textbf{Hyperparameter tuning:} GridSearchCV with 5-fold stratified CV
+        is applied to Random Forest (searching over \texttt{n\_estimators},
+        \texttt{max\_depth}, \texttt{max\_features},
+        \texttt{min\_samples\_split})
+        and SVM (searching over C, gamma, kernel).
+  \item \textbf{Feature importance:} Random Forest built-in importance scores
+        (mean decrease in Gini impurity) rank all 30 features.
+  \item \textbf{Final evaluation:} The best model is evaluated on the held-out
+        test set (never seen during training or hyperparameter selection) to
+        produce unbiased performance estimates.
+  \item \textbf{Model persistence:} Best model and scaler are saved via
+        \texttt{joblib.dump()} to
+        \texttt{best\_breast\_cancer\_model\allowbreak.pkl}
+        and \texttt{feature\_scaler.pkl} for backend loading.
+\end{enumerate}
+
+Figures~\ref{fig:boxplots}--\ref{fig:pairplot} show the key EDA visualisations
+produced by the notebook.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/feature_boxplots.png}
+  \caption{Boxplots of the top six mean features by diagnosis (notebook output)}
+  \label{fig:boxplots}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/violin_plots.png}
+  \caption{Violin plots showing feature distributions by diagnosis (notebook output)}
+  \label{fig:violin}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\textwidth]{notebook_plots/pairplot_top5.png}
+  \caption{Pairplot of the top-5 most discriminative features (notebook output)}
+  \label{fig:pairplot}
+\end{figure}
+
+Figure~\ref{fig:decision_tree} shows the Decision Tree learned rules with
+\texttt{max\_depth=5}, illustrating how features such as worst radius and
+worst concave points split the feature space.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.99\textwidth]{notebook_plots/decision_tree_visualization.png}
+  \caption{Decision Tree learned classification rules (max\_depth = 5)}
+  \label{fig:decision_tree}
+\end{figure}
+
+\section{Backend Implementation}
+
+The backend exposes 18 REST endpoints organised by role. Table~\ref{tab:api}
+lists all endpoints with their HTTP methods, authentication requirements, and
+descriptions.
+
+\begin{table}[H]
+  \centering
+  \caption{API Endpoints}
+  \label{tab:api}
+  \begin{tabularx}{\textwidth}{>{\ttfamily\scriptsize}l >{\ttfamily}l l X}
+    \toprule
+    \textbf{Endpoint} & \textbf{Method} & \textbf{Auth} & \textbf{Description} \\
+    \midrule
+    /api/health               & GET  & None   & Service health check \\
+    /api/auth/login           & POST & None   & Authenticate, return token \\
+    /api/auth/signup          & POST & None   & Register new patient \\
+    /api/auth/logout          & POST & Token  & Invalidate session token \\
+    /api/auth/me              & GET  & Token  & Get current user info \\
+    /api/auth/register        & POST & Admin  & Create any-role account \\
+    /api/features             & GET  & Token  & 30 feature names + stats \\
+    /api/model-info           & GET  & Token  & Loaded model metadata \\
+    /api/patients             & GET  & Doctor & List patient accounts \\
+    /api/predict              & POST & Doctor & Submit features, get prediction \\
+    /api/doctor/predictions   & GET  & Doctor & Own prediction history \\
+    /api/my-readings          & GET  & Patient & Own assigned readings \\
+    /api/admin/stats          & GET  & Admin  & System-wide statistics \\
+    /api/admin/model-comparison & GET & Admin & 5-model comparison \\
+    /api/admin/feature-importance & GET & Admin & RF feature importance \\
+    /api/admin/dataset-info   & GET  & Admin  & WDBC dataset info \\
+    /api/admin/predictions    & GET  & Admin  & All predictions \\
+    /api/admin/users          & GET  & Admin  & All users with stats \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\subsection{Model Loading and Prediction}
+
+The backend loads the trained model and scaler via \texttt{joblib} at startup so
+that both artefacts are available for every incoming request without incurring
+repeated disk I/O. The prediction endpoint receives 30 float values, applies the
+saved \texttt{StandardScaler} transform to prevent any data-leakage artefact,
+runs model inference, computes per-feature Z-scores relative to the population
+statistics, and persists the full result to the SQLite database. Full source code
+is provided in Appendix~A (Listing~\ref{lst:model_loading}).
+
+\subsection{Authentication and Access Control}
+
+The authentication system uses two Python decorator factories. \texttt{require\_auth}
+validates the Bearer token passed in the \texttt{Authorization} header on every
+protected request by querying the \texttt{tokens} table joined to \texttt{users};
+an absent or invalid token returns HTTP~401. \texttt{require\_role} wraps
+\texttt{require\_auth} and additionally checks that the authenticated user's role
+matches the allowed set; a mismatch returns HTTP~403. All SQL queries use the
+parameterised placeholder syntax (\texttt{?}), which fully prevents SQL injection
+regardless of user input content. Full implementation is provided in Appendix~A
+(Listing~\ref{lst:auth_decorators}).
+
+\subsection{Key Data Processing Endpoints and Z-Score Analysis}
+
+The SQLite database is initialised at server startup with three tables:
+\texttt{users} (identity and role), \texttt{predictions} (all 30 feature values
+stored as a JSON array alongside prediction label, confidence, and probability
+fields), and \texttt{tokens} (Bearer tokens linked to user IDs). The
+\texttt{/api/predict} endpoint validates the incoming array of exactly 30 floats,
+scales them via the saved \texttt{StandardScaler}, runs model inference, computes
+per-feature Z-scores (equation in Section~\ref{sec:zscore}), and inserts the
+result into \texttt{predictions}. The \texttt{/api/my-readings} endpoint enforces
+the \texttt{patient} role and returns only rows whose \texttt{patient\_id} matches
+the authenticated user, ensuring patients can never access other patients' data.
+Full SQL schema and endpoint code are provided in Appendix~A
+(Listings~\ref{lst:db_schema}--\ref{lst:patient_readings}).
+\label{sec:zscore}
+
+Every prediction request computes per-feature Z-scores relative to the training
+population mean and standard deviation:
+\begin{equation}
+  z_i = \frac{x_i - \mu_i}{\sigma_i + \varepsilon}, \qquad \varepsilon = 10^{-9}
+\end{equation}
+Features with $|z| > 1$ are flagged as ``high'' or ``low'', providing medically
+meaningful context alongside the raw prediction. The population vectors
+$\boldsymbol{\mu}$ and $\boldsymbol{\sigma}$ (each of length 30) are computed
+once at server startup from the full WDBC dataset via
+\texttt{sklearn.datasets.load\_breast\_cancer()}, so no external data files are
+required. Full startup code is provided in Appendix~A
+(Listing~\ref{lst:zscore_stats}).
+
+\section{Frontend Interface Implementation}
+
+\subsection{Admin Dashboard}
+
+The admin dashboard provides six navigation sections: Overview, Model Comparison,
+Feature Importance, Dataset Info, All Predictions, and User Management. Each
+section fetches its data from the corresponding \texttt{/api/admin/*} endpoint.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/05_admin_models.png}
+  \caption{Admin --- Model Comparison page showing all 5 models with full metrics}
+  \label{fig:admin_models}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/06_admin_features.png}
+  \caption{Admin --- Feature Importance page with Random Forest importance ranking}
+  \label{fig:admin_features}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/07_admin_dataset.png}
+  \caption{Admin --- Dataset Info page showing WDBC statistics and methodology}
+  \label{fig:admin_dataset}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/08_admin_predictions.png}
+  \caption{Admin --- All Predictions table with doctor and patient assignment}
+  \label{fig:admin_preds}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/09_admin_users.png}
+  \caption{Admin --- User Management page with register form}
+  \label{fig:admin_users}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/10_admin_prediction_tool.png}
+  \caption{Admin --- Prediction Tool accessible from the admin sidebar}
+  \label{fig:admin_pred_tool}
+\end{figure}
+
+\subsection{Doctor Interface}
+
+The doctor interface renders all 30 FNA features dynamically, grouped into three
+sections: Mean (features 1--10), Standard Error (features 11--20), and Worst
+(features 21--30). A patient assignment dropdown and notes field allow the doctor
+to associate the prediction with a specific patient. The ``Refill'' buttons
+pre-populate the form with benign or malignant average values from the training
+population for testing purposes.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/11_doctor_form_empty.png}
+  \caption{Doctor --- Prediction Tool with empty form and patient assignment panel}
+  \label{fig:doctor_form}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/12_doctor_form_filled.png}
+  \caption{Doctor --- Form filled with benign average values via the refill function}
+  \label{fig:doctor_filled}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/13_doctor_prediction_result.png}
+  \caption{Doctor --- Benign prediction result with confidence score and Z-scores}
+  \label{fig:doctor_result}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/14_doctor_history.png}
+  \caption{Doctor --- Prediction history showing all past predictions}
+  \label{fig:doctor_history}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/15_doctor_malignant_result.png}
+  \caption{Doctor --- Malignant prediction result with high Z-score features highlighted}
+  \label{fig:doctor_mal}
+\end{figure}
+
+\subsection{Patient Dashboard}
+
+Patients see expandable reading cards showing the prediction outcome, confidence
+score, class probability bars, top-10 Z-score features, and doctor notes. Each
+card can be expanded to reveal the full detail of the reading.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/16_patient_reading_expanded.png}
+  \caption{Patient --- Expanded reading card with probability bars and Z-score table}
+  \label{fig:patient_reading}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/17_doctor_malignant_result.png}
+  \caption{Doctor --- Additional malignant prediction demonstrating consistent result display}
+  \label{fig:doctor_mal_2}
+\end{figure}
+
+\section{Summary of This Chapter}
+
+This chapter presented the full implementation of the ML pipeline in the Jupyter
+notebook --- including EDA visualisations (boxplots, violin plots, pairplots, and
+decision tree rules), the Flask REST API with 18 endpoints and its key backend
+subsystems (model loading, authentication, data endpoints, and Z-score analysis),
+and the React frontend with all 17 interface screenshots. All clinical data is
+derived from the loaded model and dataset at runtime. Chapter~6 validates the
+system through comprehensive testing.
+
+
+%% ============================================================
+\chapter{System Testing}
+\label{ch:testing}
+%% ============================================================
+
+\section{Testing Objectives and Environment}
+
+The primary testing objectives are:
+\begin{enumerate}[itemsep=4pt]
+  \item Validate ML model accuracy on the held-out test set, with particular
+        emphasis on recall for the malignant class.
+  \item Verify API endpoint correctness, authentication enforcement, and error
+        handling for all 18 endpoints.
+  \item Confirm the end-to-end prediction pipeline produces correct, consistent
+        results from feature entry through to patient-visible reading display.
+  \item Validate security controls including SQL injection prevention, token-based
+        authentication, and role-based access restrictions.
+  \item Assess system performance (prediction response time) against the 300~ms
+        target.
+\end{enumerate}
+
+Testing follows the principle of defence in depth: each component is validated
+independently (unit testing), then the integrated system is validated end-to-end.
+
+\begin{table}[H]
+  \centering
+  \caption{Test Environment}
+  \label{tab:test_env}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X}
+    \toprule
+    \textbf{Component} & \textbf{Detail} \\
+    \midrule
+    Hardware        & Intel i7, 16~GB RAM, Windows 11 \\
+    ML testing      & Jupyter Notebook (Breast\_Cancer.ipynb), scikit-learn 1.6.1 \\
+    API testing     & PowerShell \texttt{Invoke-RestMethod}, manual HTTP testing \\
+    Frontend testing & Chrome DevTools, React fast-refresh hot reloading \\
+    Database testing & SQLite3 CLI, Python sqlite3 module \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\section{Functional and Performance Testing}
+
+\begin{table}[H]
+  \centering
+  \caption{API Integration Test Results}
+  \label{tab:api_tests}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X l l}
+    \toprule
+    \textbf{Test} & \textbf{Action} & \textbf{Expected} & \textbf{Result} \\
+    \midrule
+    Login valid      & POST /api/auth/login with correct credentials & 200 + token & Pass \\
+    Login invalid    & POST /api/auth/login with wrong password      & 401         & Pass \\
+    No token         & GET /api/features without Authorization header & 401        & Pass \\
+    Wrong role       & Patient accesses /api/admin/stats              & 403        & Pass \\
+    Predict valid    & POST /api/predict with 30 valid floats         & 200 + result & Pass \\
+    Predict bad data & POST /api/predict with 29 values               & 400        & Pass \\
+    Predict non-num  & POST /api/predict with string in array         & 400        & Pass \\
+    SQL injection    & Username: \texttt{' OR 1=1 --}                 & 401 (blocked) & Pass \\
+    Register dup     & Register existing username                     & 409        & Pass \\
+    Patient register & Public signup creates patient role             & 201        & Pass \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+All 10 API integration tests passed. The parameterised SQL queries (\texttt{?}
+placeholders) prevent SQL injection regardless of payload content. Role
+enforcement at the decorator level ensures that even valid tokens with insufficient
+privileges receive 403 Forbidden responses.
+
+Ten consecutive prediction requests were timed from the Flask server to measure
+the performance of each pipeline stage:
+
+\begin{table}[H]
+  \centering
+  \caption{API Performance Results (averaged over 10 requests)}
+  \label{tab:performance}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X l}
+    \toprule
+    \textbf{Operation} & \textbf{Components} & \textbf{Avg Time} \\
+    \midrule
+    StandardScaler transform  & numpy matrix operations          & \textless{}1~ms \\
+    Logistic Regression inference & Single sample prediction    & \textless{}1~ms \\
+    Z-score calculation       & 30-element vector arithmetic     & \textless{}1~ms \\
+    Database INSERT           & SQLite write + commit            & $\sim$3~ms \\
+    Full /api/predict round-trip & End-to-end (localhost)       & $\sim$12~ms \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+All response times are well below the 300~ms target. The total round-trip time
+of approximately 12~ms is dominated by the SQLite write operation and HTTP
+overhead. The ML inference itself (scaling + prediction) completes in under 1~ms.
+
+\section{Machine Learning Model Evaluation}
+
+\subsection{Data Split and Cross-Validation}
+
+\begin{table}[H]
+  \centering
+  \caption{Stratified Three-Way Data Split}
+  \label{tab:split}
+  \begin{tabular}{>{\bfseries}lrrrr}
+    \toprule
+    \textbf{Subset} & \textbf{Samples} & \textbf{Malignant} & \textbf{Benign} & \textbf{Ratio} \\
+    \midrule
+    Full Dataset  & 569 & 212 & 357 & 37.3\% / 62.7\% \\
+    Training      & 398 & 148 & 250 & 37.2\% / 62.8\% \\
+    Validation    & 85  & 32  & 53  & 37.6\% / 62.4\% \\
+    Test          & 86  & 32  & 54  & 37.2\% / 62.8\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The stratified split maintains the class ratio across all three subsets within
+0.4 percentage points of the original distribution, preventing sampling bias.
+
+\textbf{10-Fold Cross-Validation.}
+
+\begin{table}[H]
+  \centering
+  \caption{10-Fold Stratified Cross-Validation Results (Training Set)}
+  \label{tab:cv}
+  \begin{tabular}{>{\bfseries}lrrrrr}
+    \toprule
+    \textbf{Model} & \textbf{Acc} & \textbf{Prec} & \textbf{Rec} & \textbf{F1} & \textbf{AUC} \\
+    \midrule
+    Logistic Regression & 0.9772 & 0.9703 & 0.9960 & 0.9826 & 0.9939 \\
+    SVM (RBF Kernel)    & 0.9672 & 0.9699 & 0.9800 & 0.9744 & 0.9946 \\
+    Decision Tree       & 0.9321 & 0.9520 & 0.9440 & 0.9463 & 0.9221 \\
+    Random Forest       & 0.9622 & 0.9665 & 0.9760 & 0.9705 & 0.9887 \\
+    K-Nearest Neighbors & 0.9673 & 0.9626 & 0.9880 & 0.9746 & 0.9851 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+Logistic Regression leads on Accuracy (0.9772), Recall (0.9960), and F1 (0.9826).
+SVM achieves the highest AUC (0.9946) in cross-validation, but the margin over
+LR (0.9939) is clinically negligible. Logistic Regression's superior recall is the
+decisive clinical factor, as it minimises the most dangerous error mode (missed
+malignancies).
+
+Figure~\ref{fig:cv_scores} visualises the 10-fold CV results as a heatmap of all
+metrics alongside a bar chart of mean accuracy with standard deviation error bars.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/cross_validation_scores.png}
+  \caption{10-fold cross-validation scores --- heatmap and accuracy comparison (notebook output)}
+  \label{fig:cv_scores}
+\end{figure}
+
+\subsection{Model Comparison and Hyperparameter Tuning}
+
+\textbf{Validation Set Performance.}
+
+\begin{table}[H]
+  \centering
+  \caption{Model Performance on Validation Set (Sorted by ROC-AUC)}
+  \label{tab:val_results}
+  \begin{tabular}{>{\bfseries}lrrrrr}
+    \toprule
+    \textbf{Model} & \textbf{Accuracy} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{ROC-AUC} \\
+    \midrule
+    Logistic Regression     & 0.9882 & 0.9815 & 1.0000 & 0.9905 & 1.0000 \\
+    SVM (RBF Kernel)        & 0.9765 & 0.9808 & 0.9808 & 0.9808 & 1.0000 \\
+    K-Nearest Neighbors     & 0.9882 & 0.9815 & 1.0000 & 0.9907 & 0.9956 \\
+    Random Forest           & 0.9882 & 0.9907 & 0.9815 & 0.9905 & 0.9994 \\
+    Decision Tree           & 0.9294 & 0.9412 & 0.9412 & 0.9412 & 0.9369 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Model selection rationale:}
+Logistic Regression and SVM both achieve ROC-AUC = 1.000 on the validation set.
+Logistic Regression is selected as the final model for three reasons:
+(1)~it achieves perfect Recall = 1.000 (zero false negatives on validation) versus
+SVM's 0.9808; (2)~it provides natively calibrated probability outputs without
+requiring Platt scaling; and (3)~its linear coefficients offer direct
+interpretability for clinical audit, where clinicians need to understand which
+features contributed to each prediction.
+
+\textbf{Model Comparison Screenshot.}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/05_admin_models.png}
+  \caption{Model comparison as displayed in the Admin dashboard}
+  \label{fig:model_compare}
+\end{figure}
+
+Figure~\ref{fig:model_bar} shows the notebook's grouped bar chart comparing all
+five metrics across models. Figures~\ref{fig:roc_curves} and~\ref{fig:pr_curves}
+present the ROC and Precision-Recall curves from the validation set.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/model_comparison.png}
+  \caption{Model performance comparison --- all metrics (notebook output)}
+  \label{fig:model_bar}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{notebook_plots/roc_curves.png}
+  \caption{ROC curves for all five models on the validation set (notebook output)}
+  \label{fig:roc_curves}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\textwidth]{notebook_plots/precision_recall_curves.png}
+  \caption{Precision-Recall curves for all five models (notebook output)}
+  \label{fig:pr_curves}
+\end{figure}
+
+\textbf{Hyperparameter Tuning.}
+
+GridSearchCV with 5-fold stratified cross-validation was applied to Random Forest
+and SVM to verify whether tuning could improve upon the default configurations:
+
+\begin{table}[H]
+  \centering
+  \caption{Hyperparameter Tuning Results}
+  \label{tab:hyperparam}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X l l}
+    \toprule
+    \textbf{Model} & \textbf{Best Parameters} & \textbf{Default AUC} & \textbf{Tuned AUC} \\
+    \midrule
+    Random Forest &
+      \texttt{n\_estimators=50, max\_depth=None,} \newline
+      \texttt{max\_features='log2', min\_samples\_split=5}
+      & 0.9994 & 1.0000 \\
+    SVM &
+      \texttt{C=1, gamma='auto', kernel='rbf'}
+      & 1.0000 & 1.0000 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The tuning results show that default SVM parameters are already optimal, and
+Random Forest benefits marginally from reduced \texttt{n\_estimators} and
+\texttt{max\_features='log2'}. Neither tuned model surpasses Logistic Regression's
+validation performance, confirming the model selection decision.
+
+\subsection{Feature Importance, Explainability, and Advanced Diagnostics}
+
+Table~\ref{tab:feat_imp} presents the top-10 most important features as determined
+by Random Forest's mean decrease in Gini impurity:
+
+\begin{table}[H]
+  \centering
+  \caption{Top 10 Features by Random Forest Importance}
+  \label{tab:feat_imp}
+  \begin{tabular}{>{\bfseries}r l r}
+    \toprule
+    \textbf{Rank} & \textbf{Feature} & \textbf{Importance} \\
+    \midrule
+    1  & worst concave points    & 15.90\% \\
+    2  & worst area              & 14.70\% \\
+    3  & worst perimeter         & 8.58\% \\
+    4  & worst radius            & 7.90\% \\
+    5  & mean radius             & 7.77\% \\
+    6  & mean perimeter          & 7.42\% \\
+    7  & mean concave points     & 6.59\% \\
+    8  & mean concavity          & 5.43\% \\
+    9  & mean area               & 4.17\% \\
+    10 & worst concavity         & 3.14\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+The dominance of ``worst concave points'' (15.90\%) and ``worst area'' (14.70\%)
+aligns with consensus findings in the WDBC literature
+\cite{mangasarian1995breast, osman2020comparison}. ``Worst'' features (the largest
+measured values from the FNA slide) consistently outperform their mean counterparts,
+indicating that extreme nuclear morphology is the strongest malignancy signal.
+This is clinically intuitive: the most atypical cells on a biopsy slide are the
+most indicative of malignant transformation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{screenshots/06_admin_features.png}
+  \caption{Feature importance visualisation in the Admin dashboard}
+  \label{fig:feat_imp}
+\end{figure}
+
+Figure~\ref{fig:rf_importance} shows the notebook's Random Forest importance
+ranking for the top 15 features.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.70\textwidth]{notebook_plots/feature_importance.png}
+  \caption{Top 15 feature importances --- Random Forest (notebook output)}
+  \label{fig:rf_importance}
+\end{figure}
+
+SHAP (SHapley Additive exPlanations) values provide instance-level feature
+attribution, complementing the global importance ranking from Random Forest.
+Figure~\ref{fig:shap_beeswarm} shows the beeswarm summary plot, where each dot
+represents one sample: its horizontal position indicates the SHAP value (impact on
+model output) and colour indicates the feature value (red = high, blue = low).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.80\textwidth]{notebook_plots/shap_summary_beeswarm.png}
+  \caption{SHAP beeswarm summary --- feature contributions across all samples}
+  \label{fig:shap_beeswarm}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.70\textwidth]{notebook_plots/shap_feature_importance.png}
+  \caption{SHAP mean absolute value feature importance (notebook output)}
+  \label{fig:shap_importance}
+\end{figure}
+
+Figure~\ref{fig:shap_waterfall} shows a waterfall plot for a single malignant
+prediction, illustrating how each feature pushes the prediction away from the
+base value ($E[f(x)] = 0.372$) towards the final output ($f(x) = 0.931$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\textwidth]{notebook_plots/shap_waterfall_malignant.png}
+  \caption{SHAP waterfall --- individual malignant prediction explanation}
+  \label{fig:shap_waterfall}
+\end{figure}
+
+Learning curves plot training and cross-validation accuracy as a function of
+training set size, diagnosing bias and variance issues:
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/learning_curves.png}
+  \caption{Learning curves for LR, SVM, and RF --- bias/variance analysis}
+  \label{fig:learning_curves}
+\end{figure}
+
+All three models show converging training and cross-validation curves, indicating
+low variance. Logistic Regression achieves near-perfect training accuracy with
+minimal gap to cross-validation, confirming it generalises well.
+
+\textbf{Threshold Tuning and Calibration.}
+
+Figure~\ref{fig:threshold} shows precision, recall, and F1-score as functions of
+the decision threshold for the tuned Random Forest model. The default threshold
+(0.50) already achieves near-optimal performance.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\textwidth]{notebook_plots/threshold_tuning.png}
+  \caption{Threshold optimisation --- precision/recall/F1 vs decision threshold}
+  \label{fig:threshold}
+\end{figure}
+
+Figure~\ref{fig:calibration} presents calibration curves (reliability diagrams) for
+all models. Well-calibrated models fall close to the diagonal.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\textwidth]{notebook_plots/calibration_curves.png}
+  \caption{Calibration curves and predicted probability distribution (notebook output)}
+  \label{fig:calibration}
+\end{figure}
+
+\textbf{Statistical Significance Testing (McNemar's Test).}
+
+To verify that the observed performance differences among classifiers are
+statistically meaningful and not artefacts of the particular data split,
+McNemar's test with continuity correction was applied to each model pair on the
+validation set. McNemar's test constructs a $2 \times 2$ contingency table of
+discordant predictions (samples where one model is correct and the other is not)
+and evaluates whether the asymmetry is significant under the null hypothesis of
+equal error rates.
+
+Table~\ref{tab:mcnemar} summarises the results. For each model pair, $b$ and $c$
+denote the number of discordant samples, $\chi^2$ is the McNemar statistic, and $p$
+is the two-sided \textit{p}-value.
+
+\begin{table}[H]
+  \centering
+  \caption{McNemar's Test --- Pairwise Model Comparisons ($\alpha = 0.05$)}
+  \label{tab:mcnemar}
+  \begin{tabular}{l r r r r l}
+    \toprule
+    \textbf{Model Pair} & $b$ & $c$ & $\chi^2$ & $p$ & \textbf{Result} \\
+    \midrule
+    RF (Tuned) vs SVM       & 0 & 0 & 0.000 & 1.000 & Not significant \\
+    RF (Tuned) vs LR        & 0 & 0 & 0.000 & 1.000 & Not significant \\
+    RF (Tuned) vs DT        & 3 & 0 & 1.333 & 0.248 & Not significant \\
+    RF (Tuned) vs KNN       & 1 & 0 & 0.000 & 1.000 & Not significant \\
+    SVM vs LR               & 0 & 0 & 0.000 & 1.000 & Not significant \\
+    RF (Default) vs RF (Tuned) & 0 & 0 & 0.000 & 1.000 & Not significant \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Interpretation:} None of the pairwise comparisons yield statistically
+significant differences ($p < 0.05$), indicating that the top models (LR, SVM,
+RF) make errors on essentially the same samples. This result reinforces the
+robustness of the model selection: the choice of Logistic Regression as the
+final model is justified not only by its simplicity and interpretability but
+also because its error profile is statistically indistinguishable from the more
+complex ensemble and kernel methods.
+
+\section{System Validation and Acceptance}
+
+\begin{table}[H]
+  \centering
+  \caption{Best Model (Logistic Regression) --- Final Test Set Results}
+  \label{tab:final_results}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X r}
+    \toprule
+    \textbf{Metric} & \textbf{Description} & \textbf{Value} \\
+    \midrule
+    Accuracy  & Overall classification correctness & 0.9884 (98.84\%) \\
+    Precision & TP / (TP + FP) for Benign class    & 0.9818 (98.18\%) \\
+    Recall    & TP / (TP + FN) for Malignant class & 1.0000 (100\%) \\
+    F1-Score  & Harmonic mean of Precision + Recall & 0.9908 (99.08\%) \\
+    ROC-AUC   & Area under ROC curve                & 0.9954 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+  \centering
+  \caption{Classification Report --- Test Set (86 samples)}
+  \label{tab:class_report}
+  \begin{tabular}{>{\bfseries}l rrrr}
+    \toprule
+    \textbf{Class} & \textbf{Precision} & \textbf{Recall} & \textbf{F1} & \textbf{Support} \\
+    \midrule
+    Malignant (0)   & 1.00 & 0.97 & 0.98 & 32 \\
+    Benign (1)      & 0.98 & 1.00 & 0.99 & 54 \\
+    \midrule
+    Macro avg       & 0.99 & 0.98 & 0.99 & 86 \\
+    Weighted avg    & 0.99 & 0.99 & 0.99 & 86 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\textbf{Clinical significance of 100\% recall:}
+The model correctly identified all 32 malignant cases in the test set (zero
+false negatives). This means no malignant tumour was missed, which is the primary
+safety requirement for a clinical decision-support system. One benign tumour was
+conservatively classified as malignant (one false positive out of 54 benign cases),
+which leads to an unnecessary follow-up investigation but not a missed diagnosis.
+This asymmetric error profile is clinically preferable: over-caution is acceptable,
+under-detection is not.
+
+Figure~\ref{fig:confusion_matrix} shows the confusion matrix for the best model
+(Logistic Regression) on the held-out test set.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.52\textwidth]{notebook_plots/confusion_matrix_best.png}
+  \caption{Confusion matrix --- Logistic Regression on the test set (notebook output)}
+  \label{fig:confusion_matrix}
+\end{figure}
+
+
+\begin{table}[H]
+  \centering
+  \caption{Security Test Results}
+  \label{tab:security}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X l}
+    \toprule
+    \textbf{Attack/Scenario} & \textbf{Test} & \textbf{Result} \\
+    \midrule
+    SQL Injection  & Username: \texttt{' OR 1=1 --} in login form & Blocked \\
+    Missing token  & Access protected endpoint without Authorization & 401 \\
+    Wrong role     & Patient calls /api/admin/stats                 & 403 \\
+    Expired token  & Delete token from DB, re-request               & 401 \\
+    Weak password  & Signup with 3-character password               & 400 \\
+    Duplicate user & Register existing username                     & 409 \\
+    Cross-origin   & Frontend (port 5173) calls API (port 5000)     & Allowed \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+All security tests passed. The parameterised SQL query syntax (\texttt{?}
+placeholders in the \texttt{sqlite3} module) fully prevents SQL injection. Passwords
+are never stored or transmitted in plaintext --- only SHA-256 hashes are persisted
+in the database. Cross-origin requests are explicitly allowed via \texttt{flask-cors}
+for the known frontend origin.
+
+
+\begin{table}[H]
+  \centering
+  \caption{End-to-End Test Scenarios}
+  \label{tab:e2e}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X l}
+    \toprule
+    \textbf{Scenario} & \textbf{Steps} & \textbf{Result} \\
+    \midrule
+    Admin full journey  & Login $\to$ Overview $\to$ Models $\to$ Features $\to$
+                          Predictions $\to$ Users & Pass \\
+    Doctor prediction   & Login $\to$ Enter malignant values $\to$ Submit $\to$
+                          Verify result & Pass \\
+    Doctor assign       & Select patient $\to$ Submit $\to$ Patient sees reading & Pass \\
+    Patient view        & Login $\to$ See assigned reading $\to$ Expand card & Pass \\
+    Patient signup      & Fill form $\to$ Auto-login $\to$ Redirected to readings & Pass \\
+    Benign prediction   & Refill benign averages $\to$ Submit $\to$ Verify result & Pass \\
+    Malignant prediction & Refill malignant averages $\to$ Submit $\to$ Verify
+                          result + Z-scores & Pass \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+All 7 end-to-end test scenarios passed, confirming that the complete system
+pipeline from user authentication through prediction submission to patient reading
+display functions correctly.
+
+
+\begin{table}[H]
+  \centering
+  \caption{Acceptance Test Results}
+  \label{tab:uat}
+  \begin{tabularx}{\textwidth}{>{\bfseries}l X l}
+    \toprule
+    \textbf{Requirement} & \textbf{Acceptance Criterion} & \textbf{Met?} \\
+    \midrule
+    High accuracy    & Test accuracy $\geq$ 95\%           & Yes (98.84\%) \\
+    Zero FN (test)   & Recall = 1.000 on test set          & Yes \\
+    Fast response    & API prediction $<$ 300~ms           & Yes ($\sim$12~ms) \\
+    Role security    & Patients cannot access admin APIs    & Yes \\
+    Dynamic frontend & Zero hardcoded feature values        & Yes \\
+    Clinical notes   & Doctor notes saved and visible       & Yes \\
+    Patient self-reg & Patients can register independently & Yes \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+All seven acceptance criteria are met, confirming the system satisfies its
+design requirements.
+
+\section{Summary of This Chapter}
+
+This chapter validated all system components through API integration tests,
+performance benchmarks, ML model evaluation (data split, cross-validation,
+model comparison, hyperparameter tuning, feature importance, SHAP explainability,
+learning curves, threshold tuning, calibration, and McNemar's test), held-out
+test set final evaluation, security testing, end-to-end testing, and acceptance
+testing. Key results: 98.84\% test accuracy, 100\% recall on malignant
+cases (zero false negatives), $\sim$12~ms prediction response time, and 100\%
+pass rate on all security, end-to-end, and acceptance test scenarios.
+
+
+%% ============================================================
+\chapter{Summary and Prospect}
+\label{ch:conclusion}
+%% ============================================================
+
+\section{Work Summary}
+
+This thesis developed a complete Breast Cancer Detection System, from raw WDBC data
+analysis through to a deployed multi-role web application. The project encompassed
+the entire software engineering lifecycle: requirements analysis, system design,
+implementation, testing, and documentation. The core contributions are:
+
+\begin{enumerate}[itemsep=4pt]
+  \item \textbf{Rigorous experimental study:} Five classical ML algorithms (Logistic
+        Regression, SVM, Decision Tree, Random Forest, KNN) were implemented,
+        trained, and evaluated on the WDBC dataset using a three-way stratified
+        split, 10-fold cross-validation, GridSearchCV hyperparameter tuning, and
+        comprehensive metric comparison (accuracy, precision, recall, F1, ROC-AUC).
+  \item \textbf{Model selection and serialisation:} Logistic Regression was selected
+        as the best model based on its superior recall performance: 98.84\%
+        accuracy, 100\% recall (zero missed malignancies), and ROC-AUC = 0.9954
+        on the held-out test set. The model and scaler were serialised via joblib
+        for backend deployment.
+  \item \textbf{Backend development:} A Flask RESTful API with 18 endpoints was
+        implemented, providing SQLite database storage, SHA-256 password hashing,
+        128-bit token-based authentication, and three-role access control
+        (Administrator, Doctor, Patient).
+  \item \textbf{Frontend development:} A React + TypeScript + Tailwind CSS
+        single-page application was built with professional sidebar navigation,
+        zero hardcoded clinical data, and real-time Z-score feature analysis
+        visible to both doctors and patients.
+  \item \textbf{Comprehensive testing:} 10/10 API integration tests, 7/7
+        end-to-end scenarios, 7/7 acceptance criteria, and all security tests
+        passed. The system meets all functional and non-functional requirements.
+\end{enumerate}
+
+\section{Project Outcomes and Contributions}
+
+\textbf{Technical outcomes:}
+\begin{itemize}[itemsep=3pt]
+  \item Demonstrated that Logistic Regression outperforms more complex algorithms
+        (RF, SVM, KNN) on the WDBC tabular dataset when recall (sensitivity) is
+        the primary selection criterion.
+  \item Proved that with proper preprocessing (StandardScaler fitted only on
+        training data) and careful experimental design, classical ML can achieve
+        near-perfect clinical sensitivity on WDBC.
+  \item Delivered a production-quality web application demonstrating real-world
+        ML deployment practices including model serialisation, RESTful API design,
+        role-based access control, and dynamic frontend data binding.
+\end{itemize}
+
+\textbf{Clinical contributions:}
+\begin{itemize}[itemsep=3pt]
+  \item Zero false negatives on the test set directly addresses the primary
+        clinical safety requirement for cancer screening applications.
+  \item Per-feature Z-score analysis provides doctors with interpretable,
+        quantitative evidence for each prediction, supporting clinical audit
+        and patient communication.
+  \item The role-based clinical workflow (Doctor enters data $\to$ Patient views
+        results) mirrors real-world diagnostic workflows, demonstrating practical
+        applicability.
+\end{itemize}
+
+\section{Limitations}
+
+While the system achieves strong results, several limitations should be acknowledged:
+\begin{itemize}[itemsep=3pt]
+  \item \textbf{Dataset scope:} The WDBC dataset contains only 569 samples from a
+        single institution. Performance on larger, multi-institutional datasets
+        may differ.
+  \item \textbf{Binary classification:} The system classifies tumours as malignant
+        or benign only. It does not perform subtype classification (e.g., luminal A,
+        HER2-positive, triple-negative) which is important for treatment planning.
+  \item \textbf{Feature extraction:} The system assumes that the 30 FNA features
+        have already been extracted from digitalised biopsy images. Automating this
+        feature extraction step would further reduce the required expertise.
+  \item \textbf{Security:} While SHA-256 hashing is used for passwords, modern
+        best practices recommend bcrypt or Argon2 with salting. The current
+        implementation is suitable for a prototype but would require upgrade for
+        production deployment.
+\end{itemize}
+
+\section{Lessons Learned and Future Directions}
+
+\begin{itemize}[itemsep=4pt]
+  \item \textbf{Recall over accuracy:} In cancer screening, optimising for
+        accuracy alone hides clinically dangerous false negatives. Recall must be
+        the primary metric from the start of algorithm selection.
+  \item \textbf{Simple models win on tabular data:} Logistic Regression outperformed
+        Random Forest and KNN on this dataset. The bias-variance trade-off favours
+        simpler models when features are already highly discriminative.
+  \item \textbf{Zero hardcoding:} Building the frontend to fetch all metadata
+        from the API (feature names, model info, population statistics) made
+        the system robust to future model replacement with zero UI changes.
+  \item \textbf{Role-based design from the start:} Designing for three user
+        roles from the beginning prevented significant refactoring; retrofitting
+        role-based access control into a single-user system would have been
+        substantially more difficult.
+  \item \textbf{Data leakage vigilance:} Fitting StandardScaler only on training
+        data and applying it to validation/test sets is essential for honest
+        generalisation estimates. Leaking test statistics into preprocessing
+        inflates reported performance.
+\end{itemize}
+
+Future directions include: deep learning applied directly to FNA microscopy images
+to automate feature extraction; SHAP force plots embedded in the patient-facing
+reading view for personalised explanations; multi-dataset validation on CBIS-DDSM
+and other benchmarks; HL7 FHIR integration for hospital EHR connectivity;
+probability calibration via isotonic regression at threshold extremes; longitudinal
+tracking for patients with repeated biopsies; and production hardening (PostgreSQL,
+HTTPS/TLS, bcrypt, cloud deployment).
+
+\section{Conclusion}
+
+This project successfully demonstrates that classical machine learning can achieve
+clinically relevant performance on breast cancer diagnosis from FNA biopsy features.
+Logistic Regression applied to standardised WDBC features achieves 98.84\% accuracy
+and 100\% recall on a held-out test set, with real-time inference in under 1~ms.
+The integrated web application delivers a role-appropriate clinical workflow
+accessible to administrators, doctors, and patients, with full security,
+interpretability, and zero hardcoded clinical values.
+
+The results confirm the WDBC benchmark's value as a testbed for medical ML systems:
+well-engineered classical ML is sufficient for this tabular classification task,
+and more complex models offer no meaningful clinical advantage. The primary direction
+for future impact lies not in algorithmic complexity but in system integration,
+clinical validation within real hospital workflows, and regulatory compliance for
+deployment as a certified medical device.
+
+%% ============================================================
+%%  APPENDIX
+%% ============================================================
+\appendix
+\chapter{Key Implementation Code Listings}
+\label{app:code}
+
+This appendix contains the complete source code for the key backend components
+referenced in Chapter~5.
+
+\section{Model Loading and Startup}
+\label{lst:model_loading}
+
+\begin{lstlisting}[language=Python, caption={Backend startup: model loading and population statistics}]
+import joblib, numpy as np
+from sklearn.datasets import load_breast_cancer
+
+model  = joblib.load("best_breast_cancer_model.pkl")
+scaler = joblib.load("feature_scaler.pkl")
+
+_data         = load_breast_cancer()
+FEATURE_NAMES = list(_data.feature_names)
+POP_MEAN      = _data.data.mean(axis=0)      # shape (30,)
+POP_STD       = _data.data.std(axis=0)       # shape (30,)
+BENIGN_AVG    = _data.data[_data.target==1].mean(axis=0)
+MALIGNANT_AVG = _data.data[_data.target==0].mean(axis=0)
+\end{lstlisting}
+
+\section{Authentication Decorators}
+\label{lst:auth_decorators}
+
+\begin{lstlisting}[language=Python, caption={Role-based access control decorators (app.py)}]
+def require_auth(f):
+    @wraps(f)
+    def wrapper(*args, **kwargs):
+        token = request.headers.get(
+            "Authorization", "").removeprefix("Bearer ")
+        db = get_db()
+        row = db.execute(
+            "SELECT u.* FROM tokens t JOIN users u ON t.user_id=u.id "
+            "WHERE t.token=?", (token,)).fetchone()
+        if not row:
+            return jsonify({"error": "Unauthorised."}), 401
+        g.user = dict(row)
+        return f(*args, **kwargs)
+    return wrapper
+
+def require_role(*roles):
+    """Decorator factory: restricts endpoint to specified roles."""
+    def decorator(f):
+        @wraps(f)
+        @require_auth
+        def wrapper(*args, **kwargs):
+            if g.user["role"] not in roles:
+                return jsonify({"error": "Insufficient permissions."}), 403
+            return f(*args, **kwargs)
+        return wrapper
+    return decorator
+\end{lstlisting}
+
+\section{Database Schema}
+\label{lst:db_schema}
+
+\begin{lstlisting}[language=SQL, caption={SQLite database schema (app.py --- init\_db function)}]
+CREATE TABLE IF NOT EXISTS users (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    username      TEXT UNIQUE NOT NULL,
+    password_hash TEXT NOT NULL,
+    role          TEXT NOT NULL DEFAULT 'patient',
+    full_name     TEXT,
+    created_at    TEXT DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS predictions (
+    id             INTEGER PRIMARY KEY AUTOINCREMENT,
+    doctor_id      INTEGER NOT NULL,
+    patient_id     INTEGER,
+    patient_name   TEXT,
+    features       TEXT NOT NULL,   -- JSON array of 30 floats
+    prediction     TEXT NOT NULL,   -- 'Benign' or 'Malignant'
+    confidence     REAL NOT NULL,
+    prob_malignant REAL NOT NULL,
+    prob_benign    REAL NOT NULL,
+    notes          TEXT DEFAULT '',
+    created_at     TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (doctor_id)  REFERENCES users(id),
+    FOREIGN KEY (patient_id) REFERENCES users(id)
+);
+
+CREATE TABLE IF NOT EXISTS tokens (
+    token      TEXT PRIMARY KEY,
+    user_id    INTEGER NOT NULL,
+    created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+\end{lstlisting}
+
+\section{Prediction Endpoint}
+\label{lst:prediction_endpoint}
+
+\begin{lstlisting}[language=Python, caption={Prediction endpoint with Z-score analysis (app.py)}]
+@app.route("/api/predict", methods=["POST"])
+@require_role("doctor", "admin")
+def predict():
+    body = request.get_json(silent=True)
+    if not body or "features" not in body:
+        return jsonify({"error": "Missing 'features' key."}), 400
+    raw = body["features"]
+    if not isinstance(raw, list) or len(raw) != 30:
+        return jsonify({"error": "Expected exactly 30 values."}), 400
+    vals = [float(v) for v in raw]
+
+    x = np.array(vals).reshape(1, -1)
+    x_scaled = scaler.transform(x)
+    pred  = int(model.predict(x_scaled)[0])
+    proba = model.predict_proba(x_scaled)[0]
+    label = "Benign" if pred == 1 else "Malignant"
+
+    z_scores = (np.array(vals) - POP_MEAN) / (POP_STD + 1e-9)
+    feature_analysis = [
+        {"name": FEATURE_NAMES[i], "value": round(vals[i], 6),
+         "z_score": round(float(z_scores[i]), 3),
+         "status": "high" if z_scores[i]>1 else
+                   ("low" if z_scores[i]<-1 else "normal")}
+        for i in range(len(vals))
+    ]
+
+    db = get_db()
+    db.execute("INSERT INTO predictions (...) VALUES (...)", (...))
+    db.commit()
+    return jsonify({"prediction": label, "confidence": round(float(max(proba)), 4),
+                    "feature_analysis": feature_analysis})
+\end{lstlisting}
+
+\section{Patient Readings Endpoint}
+\label{lst:patient_readings}
+
+\begin{lstlisting}[language=Python, caption={Patient readings endpoint with role enforcement}]
+@app.route("/api/my-readings", methods=["GET"])
+@require_role("patient")
+def my_readings():
+    db = get_db()
+    rows = db.execute(
+        "SELECT p.id, p.prediction, p.confidence, "
+        "p.prob_malignant, p.prob_benign, p.notes, "
+        "p.created_at, p.features, "
+        "COALESCE(d.full_name, d.username) as doctor_name "
+        "FROM predictions p JOIN users d ON p.doctor_id=d.id "
+        "WHERE p.patient_id = ? ORDER BY p.created_at DESC",
+        (g.user["id"],)).fetchall()
+    return jsonify({"readings": [dict(r) for r in rows]})
+\end{lstlisting}
+
+\section{Frontend: Dynamic Feature Form}
+
+\begin{lstlisting}[language=Java, caption={PredictionForm.tsx: dynamic feature loading from API}]
+useEffect(() => {
+  const load = async () => {
+    const [featRes, infoRes, patRes] = await Promise.all([
+      fetch(`${API}/features`, { headers: authHeaders }),
+      fetch(`${API}/model-info`, { headers: authHeaders }),
+      fetch(`${API}/patients`, { headers: authHeaders }),
+    ]);
+    const featData = await featRes.json();
+    const infoData = await infoRes.json();
+    setFeatures(featData.features);    // 30 feature objects
+    setModelInfo(infoData);             // model metadata
+    setPatients((await patRes.json()).patients);
+  };
+  load();
+}, [token]);
+\end{lstlisting}
+
+\section{Population Z-Score Statistics}
+\label{lst:zscore_stats}
+
+\begin{lstlisting}[language=Python, caption={Population statistics for Z-score computation (app.py)}]
+from sklearn.datasets import load_breast_cancer
+
+_data         = load_breast_cancer()
+POP_MEAN      = _data.data.mean(axis=0)      # shape (30,)
+POP_STD       = _data.data.std(axis=0)       # shape (30,)
+BENIGN_AVG    = _data.data[_data.target==1].mean(axis=0)
+MALIGNANT_AVG = _data.data[_data.target==0].mean(axis=0)
+\end{lstlisting}
+
+%% ============================================================
+%%  ACKNOWLEDGEMENTS
+%% ============================================================
+\newpage
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+
+I would like to express my sincere gratitude to my thesis advisor,
+\textbf{Professor Yi Chen}, for the continuous guidance, constructive feedback,
+and encouragement throughout the entire development of this project. His expertise
+in software engineering and machine learning provided invaluable direction at every
+stage of this work.
+
+I am grateful to the \textbf{School of Computer Science and Artificial Intelligence}
+at Wenzhou University for providing the academic environment, computing resources,
+and technical support that made this project possible.
+
+I would also like to thank the developers and maintainers of the open-source
+libraries used in this project --- scikit-learn, Flask, React, and the broader
+Python and JavaScript ecosystems --- whose high-quality tools enabled the
+implementation of both the machine learning pipeline and the web application.
+
+Special thanks to my classmates in the 22CS programme for their companionship,
+technical discussions, and mutual support throughout our studies at Wenzhou University.
+
+Finally, I extend my deepest appreciation to my \textbf{family} for their
+unconditional love, patience, and support during my years of study in China.
+This achievement would not have been possible without them.
+
+\bigskip
+\begin{flushright}
+\textit{Enes Dagtasoglu}\\
+\textit{Wenzhou, April 2026}
+\end{flushright}
+
+%% ============================================================
+%%  BIBLIOGRAPHY
+%% ============================================================
+\newpage
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}

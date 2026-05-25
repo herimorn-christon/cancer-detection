@@ -1,0 +1,82 @@
+\babel@toc {english}{}\relax 
+\contentsline {chapter}{Honesty Declaration}{i}{chapter*.1}%
+\contentsline {chapter}{Abstract}{ii}{chapter*.2}%
+\contentsline {chapter}{List of Figures}{vi}{chapter*.4}%
+\contentsline {chapter}{List of Tables}{vii}{chapter*.5}%
+\contentsline {chapter}{\numberline {1}Introduction}{1}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Research Background and Significance}{1}{section.1.1}%
+\contentsline {subsection}{\numberline {1.1.1}Research Significance and Value}{1}{subsection.1.1.1}%
+\contentsline {section}{\numberline {1.2}Related Works}{2}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Traditional Breast Cancer Diagnosis Methods}{2}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Machine Learning Approaches}{2}{subsection.1.2.2}%
+\contentsline {subsection}{\numberline {1.2.3}Deep Learning and Hybrid Models}{3}{subsection.1.2.3}%
+\contentsline {subsection}{\numberline {1.2.4}Model Explainability and Research Gap}{3}{subsection.1.2.4}%
+\contentsline {section}{\numberline {1.3}Problem Definition}{3}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Research Content and Main Work}{4}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Thesis Structure}{4}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Related Technologies and Theoretical Foundations}{6}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Programming Languages and Frameworks}{6}{section.2.1}%
+\contentsline {subsection}{\numberline {2.1.1}Python Ecosystem (Backend and Machine Learning)}{6}{subsection.2.1.1}%
+\contentsline {subsection}{\numberline {2.1.2}Web Service and Database Layer}{6}{subsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.1.3}React and TypeScript (Frontend)}{7}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Frontend Build and Styling Tools}{7}{subsection.2.1.4}%
+\contentsline {section}{\numberline {2.2}Machine Learning Algorithms}{7}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Logistic Regression (L2-Regularised)}{7}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Support Vector Machine (RBF Kernel)}{8}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Tree-Based Methods: Decision Tree and Random Forest}{8}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}K-Nearest Neighbours}{9}{subsection.2.2.4}%
+\contentsline {section}{\numberline {2.3}Data Preprocessing: StandardScaler}{9}{section.2.3}%
+\contentsline {section}{\numberline {2.4}System Architecture Pattern}{9}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Summary of This Chapter}{10}{section.2.5}%
+\contentsline {chapter}{\numberline {3}System Requirements Analysis}{11}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Functional Requirements Analysis}{11}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Non-Functional Requirements Analysis}{12}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Dataset Description and Justification}{13}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Business Process and Use Case Analysis}{13}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Summary of This Chapter}{15}{section.3.5}%
+\contentsline {chapter}{\numberline {4}Overall System Design}{16}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Overall System Architecture Design}{16}{section.4.1}%
+\contentsline {subsection}{\numberline {4.1.1}Frontend--Backend Communication Flow}{16}{subsection.4.1.1}%
+\contentsline {section}{\numberline {4.2}Functional Module Division and Design}{17}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Database Design}{17}{section.4.3}%
+\contentsline {subsection}{\numberline {4.3.1}Entity-Relationship Overview}{17}{subsection.4.3.1}%
+\contentsline {subsection}{\numberline {4.3.2}Table Structures}{18}{subsection.4.3.2}%
+\contentsline {section}{\numberline {4.4}Interface Design and Interaction}{19}{section.4.4}%
+\contentsline {subsection}{\numberline {4.4.1}Login Page Design}{19}{subsection.4.4.1}%
+\contentsline {subsection}{\numberline {4.4.2}Application Layout Design}{20}{subsection.4.4.2}%
+\contentsline {section}{\numberline {4.5}Summary of This Chapter}{21}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Detailed System Design and Implementation}{22}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Development Environment and Tools}{22}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Machine Learning Pipeline Implementation}{22}{section.5.2}%
+\contentsline {section}{\numberline {5.3}Backend Implementation}{23}{section.5.3}%
+\contentsline {subsection}{\numberline {5.3.1}Model Loading and Prediction}{24}{subsection.5.3.1}%
+\contentsline {subsection}{\numberline {5.3.2}Authentication and Role-Based Access Control}{24}{subsection.5.3.2}%
+\contentsline {subsection}{\numberline {5.3.3}Frontend: Dynamic Feature Form}{25}{subsection.5.3.3}%
+\contentsline {section}{\numberline {5.4}Frontend and Application Logic}{25}{section.5.4}%
+\contentsline {subsection}{\numberline {5.4.1}Admin Dashboard}{25}{subsection.5.4.1}%
+\contentsline {subsection}{\numberline {5.4.2}Doctor Interface}{28}{subsection.5.4.2}%
+\contentsline {subsection}{\numberline {5.4.3}Patient Dashboard}{31}{subsection.5.4.3}%
+\contentsline {subsection}{\numberline {5.4.4}Z-Score Feature Analysis}{32}{subsection.5.4.4}%
+\contentsline {section}{\numberline {5.5}Summary of This Chapter}{32}{section.5.5}%
+\contentsline {chapter}{\numberline {6}System Testing}{34}{chapter.6}%
+\contentsline {section}{\numberline {6.1}Testing Objectives and Environment}{34}{section.6.1}%
+\contentsline {section}{\numberline {6.2}Functional and Performance Testing}{35}{section.6.2}%
+\contentsline {section}{\numberline {6.3}Machine Learning Model Evaluation}{36}{section.6.3}%
+\contentsline {subsection}{\numberline {6.3.1}Data Split and Cross-Validation}{36}{subsection.6.3.1}%
+\contentsline {subsection}{\numberline {6.3.2}10-Fold Cross-Validation and Model Comparison}{36}{subsection.6.3.2}%
+\contentsline {subsection}{\numberline {6.3.3}Hyperparameter Tuning and Feature Importance}{37}{subsection.6.3.3}%
+\contentsline {subsection}{\numberline {6.3.4}Final Evaluation on Test Set}{39}{subsection.6.3.4}%
+\contentsline {section}{\numberline {6.4}System Validation Testing}{40}{section.6.4}%
+\contentsline {section}{\numberline {6.5}Summary of This Chapter}{41}{section.6.5}%
+\contentsline {chapter}{\numberline {7}Summary and Prospect}{43}{chapter.7}%
+\contentsline {section}{\numberline {7.1}Work Summary}{43}{section.7.1}%
+\contentsline {section}{\numberline {7.2}Project Outcomes and Contributions}{43}{section.7.2}%
+\contentsline {section}{\numberline {7.3}Limitations}{44}{section.7.3}%
+\contentsline {section}{\numberline {7.4}Lessons Learned and Future Directions}{45}{section.7.4}%
+\contentsline {section}{\numberline {7.5}Conclusion}{46}{section.7.5}%
+\contentsline {chapter}{\numberline {A}Key Implementation Code Listings}{47}{appendix.A}%
+\contentsline {section}{\numberline {A.1}Model Loading and Prediction Endpoint}{47}{section.A.1}%
+\contentsline {section}{\numberline {A.2}Authentication and Role-Based Access Control}{47}{section.A.2}%
+\contentsline {section}{\numberline {A.3}Frontend: Dynamic Feature Form}{48}{section.A.3}%
+\contentsline {section}{\numberline {A.4}Population Statistics for Z-Score Computation}{49}{section.A.4}%
+\contentsline {chapter}{References}{50}{appendix*.50}%
